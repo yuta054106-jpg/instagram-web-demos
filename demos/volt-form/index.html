@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>VOLT FORM｜少人数制フィットネス</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#top">VOLT<span> / </span>FORM</a>
+    <a class="nav-link" href="#programs">クラス <span aria-hidden="true">↘</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="bars" aria-hidden="true"></span> GROUP TRAINING STUDIO</p>
+      <h1 id="hero-title">MOVE<br>WITH INTENT<span>.</span></h1>
+      <figure>
+        <img src="assets/studio.jpg" width="1448" height="1086" alt="薄暗いスタジオでケトルベルを持ち、横に踏み込むトレーニング風景">
+        <figcaption><span>VOLT FORM</span><span>TRAINING FLOOR</span></figcaption>
+      </figure>
+      <div class="hero-bottom">
+        <h2>動けば、変わる。</h2>
+        <p>ひとりでは続かない運動を、仲間と。<br>少人数で取り組む、45分のクラス。</p>
+        <button class="cta open-trial" type="button">体験を申し込む <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+
+    <section id="programs" class="programs" aria-labelledby="program-title">
+      <p class="eyebrow"><span class="bars" aria-hidden="true"></span> THE PROGRAM</p>
+      <h2 id="program-title">今日の動きを選ぶ。</h2>
+      <fieldset class="options">
+        <legend class="sr-only">プログラム</legend>
+        <label><input type="radio" name="program" value="strength" checked><strong>STRENGTH</strong><span class="state">選択中</span><span class="category">筋力</span></label>
+        <label><input type="radio" name="program" value="engine"><strong>ENGINE</strong><span class="state">選択中</span><span class="category">持久力</span></label>
+        <label><input type="radio" name="program" value="reset"><strong>RESET</strong><span class="state">選択中</span><span class="category">可動域</span></label>
+      </fieldset>
+      <div class="program-detail" aria-live="polite" aria-atomic="true">
+        <p class="program-meta" id="program-meta"></p>
+        <h3 id="program-name"></h3>
+        <p id="program-description"></p>
+      </div>
+      <button class="cta open-trial" type="button">このクラスを体験する <span aria-hidden="true">↗</span></button>
+    </section>
+  </main>
+
+  <footer><span class="brand">VOLT / FORM</span><p>架空のスタジオを使った体験デモです。</p></footer>
+
+  <dialog aria-labelledby="trial-title">
+    <div class="dialog-top">
+      <p class="eyebrow">VOLT FORM / TRIAL</p>
+      <button type="button" id="close-trial" class="quiet" aria-label="体験申込を閉じる">閉じる <span aria-hidden="true">×</span></button>
+    </div>
+    <h2 id="trial-title" tabindex="-1">体験枠を選ぶ</h2>
+    <p class="demo-note">デモ申込です。内容はこの画面内で確認できます。</p>
+    <form id="trial-form">
+      <p class="picked"><span>プログラム</span><strong id="trial-program"></strong></p>
+      <label class="field" for="slot">体験枠（必須）</label>
+      <select id="slot" name="slot" required>
+        <option value="">体験枠を選択</option>
+        <option value="土曜 10:00">土曜 10:00</option>
+        <option value="日曜 15:00">日曜 15:00</option>
+      </select>
+      <fieldset class="experience">
+        <legend>クラスの参加経験（必須）</legend>
+        <label><input type="radio" name="experience" value="初めて" required>初めて</label>
+        <label><input type="radio" name="experience" value="経験あり">経験あり</label>
+      </fieldset>
+      <button class="cta" type="submit">内容を確認する <span aria-hidden="true">→</span></button>
+      <button class="quiet secondary" id="change-program" type="button">← プログラムを変更</button>
+    </form>
+    <section id="review" hidden>
+      <dl class="summary">
+        <div><dt>プログラム</dt><dd id="review-program"></dd></div>
+        <div><dt>体験枠</dt><dd id="review-slot"></dd></div>
+        <div><dt>参加経験</dt><dd id="review-experience"></dd></div>
+      </dl>
+      <button class="cta" type="button" id="confirm-trial">デモ申込を完了する <span aria-hidden="true">→</span></button>
+      <button class="quiet secondary" id="edit-trial" type="button">← 入力に戻る</button>
+    </section>
+    <section id="complete" hidden>
+      <p id="complete-summary"></p>
+      <p>選んだ内容を確認しました。実際の予約や外部送信は発生しません。</p>
+      <button class="cta" type="button" id="finish-trial">クラス選択に戻る <span aria-hidden="true">↙</span></button>
+    </section>
+  </dialog>
+</body>
+</html>

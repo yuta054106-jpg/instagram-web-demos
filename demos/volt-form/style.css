@@ -1,0 +1,140 @@
+:root {
+  color-scheme: dark;
+  --black: #111210;
+  --white: #f4f2e8;
+  --lime: #dcff38;
+  --muted: #c6c8bb;
+  --ink-muted: #41443a;
+  --gutter: clamp(1rem, 6vw, 1.5rem);
+  font: 100%/1.75 "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
+  background: #090a08;
+  color: var(--white);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0 auto; max-width: 30rem; background: var(--black); }
+h1, h2, h3, p, figure, fieldset, dl, dd { margin: 0; }
+fieldset { padding: 0; border: 0; min-inline-size: 0; }
+a { color: inherit; text-decoration: none; }
+button, select { font: inherit; }
+button, label, select { cursor: pointer; }
+button, a, label, select { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button { color: inherit; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.header {
+  min-height: 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: env(safe-area-inset-top, 0px) var(--gutter) 0;
+  border-bottom: 1px solid #41443a;
+}
+.brand { display: inline-flex; align-items: center; gap: .27rem; min-height: 3rem; font: 900 1.15rem/1 Arial, sans-serif; letter-spacing: -.04em; }
+.brand span, .nav-link span, h1 span { color: var(--lime); }
+.nav-link { display: flex; gap: .5rem; align-items: center; min-height: 3rem; font-size: .875rem; font-weight: 700; }
+.hero { padding: 1.5rem var(--gutter) 2.5rem; }
+.eyebrow {
+  display: flex; align-items: center; gap: .55rem;
+  font: 700 .72rem/1.3 Arial, sans-serif; letter-spacing: .16em;
+}
+.bars {
+  display: inline-block;
+  flex: 0 0 1rem;
+  height: .65rem;
+  background: repeating-linear-gradient(105deg, currentColor 0 2px, transparent 2px 5px);
+}
+.hero .bars { color: var(--lime); }
+h1 {
+  margin: .75rem 0 1rem;
+  font: 900 clamp(2.55rem, 12vw, 4.05rem)/.9 "Arial Black", Arial, sans-serif;
+  letter-spacing: -.078em;
+  overflow-wrap: anywhere;
+}
+figure { position: relative; background: #24261e; }
+figure img { display: block; width: 100%; height: auto; aspect-ratio: 1.26; object-fit: cover; object-position: center 54%; }
+figcaption {
+  display: flex; justify-content: space-between; gap: .5rem;
+  padding: .48rem .65rem;
+  border-top: 1px solid #535749;
+  font: 700 .61rem/1.3 Arial, sans-serif; letter-spacing: .12em;
+}
+.hero-bottom { padding-top: 1.25rem; }
+h2 { font-size: clamp(1.5rem, 7.4vw, 2rem); line-height: 1.25; letter-spacing: .01em; }
+.hero-bottom p { margin: .45rem 0 1rem; color: var(--muted); }
+.cta {
+  width: 100%; min-height: 3.25rem;
+  display: flex; gap: .5rem; align-items: center; justify-content: space-between;
+  padding: .55rem 1rem;
+  border: 2px solid var(--black);
+  background: var(--lime); color: var(--black);
+  text-align: left; font-weight: 700;
+}
+.cta span { font-size: 1.35rem; line-height: 1; }
+.cta:active { background: #c8e92e; }
+.quiet:active { background: #24261e; }
+.cta:active, .quiet:active { transform: translateY(2px); }
+.hero .cta:focus-visible, dialog .cta:focus-visible { outline-color: var(--white); }
+.programs {
+  color-scheme: light; background: var(--white); color: var(--black);
+  padding: 2.5rem var(--gutter) 3rem; min-height: calc(100svh - 7rem);
+}
+.programs h2 { margin: .55rem 0 1.25rem; }
+.options label {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: .5rem; align-items: center; min-height: 3.25rem;
+  border-top: 1px solid #747768; padding: .3rem 0;
+}
+.options label:active { background: #e3e1d5; }
+.experience label:active { background: #24261e; }
+.options label:last-child { border-bottom: 1px solid #747768; }
+.options label:has(:checked) { border-top: 2px solid var(--black); }
+input[type="radio"] { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--black); }
+.options strong { font: 900 clamp(.9rem, 4.25vw, 1.1rem)/1.1 Arial, sans-serif; }
+.category, .state { font-size: .75rem; white-space: nowrap; }
+.state { visibility: hidden; }
+:checked ~ .state { visibility: visible; padding: 0 .25rem; background: var(--lime); color: var(--black); font-weight: 700; }
+.program-detail { padding: 1.25rem 0 1.5rem; }
+.program-detail h3 { font-size: 1.35rem; margin: .2rem 0; }
+.program-meta { color: var(--ink-muted); font-size: .875rem; font-weight: 700; }
+footer { padding: 1rem var(--gutter) calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
+footer p { color: var(--muted); font-size: .875rem; }
+dialog {
+  color-scheme: dark;
+  width: min(calc(100% - 2rem), 27rem);
+  max-height: calc(100% - 2rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overflow: auto;
+  border: 1px solid #888a7e;
+  border-top: .28rem solid var(--lime);
+  background: var(--black); color: var(--white);
+  padding: .85rem 1rem 1rem;
+}
+dialog::backdrop { background: #090a08e8; }
+.dialog-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .75rem; }
+.dialog-top .eyebrow { color: var(--lime); }
+.quiet { min-height: 3rem; border: 0; background: none; padding: .25rem .35rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.demo-note { color: var(--muted); margin: .55rem 0 1.1rem; }
+.picked, .summary div { display: flex; gap: .5rem; justify-content: space-between; flex-wrap: wrap; padding: .55rem 0; border-block-start: 1px solid #686a60; }
+.picked span, dt { color: var(--muted); }
+.field { display: block; margin: .75rem 0 .35rem; font-weight: 700; }
+select { width: 100%; min-height: 3rem; background: #24261e; border: 1px solid #888a7e; color: var(--white); padding: .4rem .55rem; }
+.experience { display: flex; flex-wrap: wrap; column-gap: .85rem; margin: .8rem 0 .75rem; }
+.experience legend { font-weight: 700; }
+.experience label { display: flex; align-items: center; gap: .45rem; min-height: 3rem; }
+.experience input { accent-color: var(--lime); }
+.secondary { margin-top: .35rem; }
+.summary { margin: 0 0 1rem; }
+#complete p { margin-bottom: .75rem; }
+@media (prefers-reduced-motion: reduce) {
+  .cta:active, .quiet:active { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  dialog::backdrop { background: #090a08; }
+}
+@media (prefers-contrast: more) {
+  :root { --muted: var(--white); --ink-muted: var(--black); }
+  :focus-visible { outline-width: 3px; }
+}

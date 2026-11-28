@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VELORA — Amber Hour</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="wordmark" href="#top" aria-label="VELORA トップ">VELORA</a>
+    <nav aria-label="ページ内メニュー">
+      <a href="#notes">香り</a>
+      <a href="#story">ストーリー</a>
+      <button class="nav-buy" data-buy>購入</button>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="product">
+      <img src="amber-hour.webp" alt="砂岩の台に置かれた Amber Hour の香水瓶" width="1050" height="1400">
+      <div class="intro">
+        <p class="meta">EAU DE PARFUM · 50 mL</p>
+        <h1 id="product">Amber Hour</h1>
+        <p class="tagline">夕暮れの温度を、肌に。</p>
+        <p>ほろ苦い柑橘から、やわらかな樹脂の余韻へ。<br>肌の上で静かに深まるアンバー。</p>
+        <a class="underlined" href="#notes">香りのノートを見る</a>
+      </div>
+    </section>
+    <section id="notes" class="notes" aria-labelledby="notes-title">
+      <div class="section-copy">
+        <p class="meta">THE SCENT</p>
+        <h2 id="notes-title">香りの重なり</h2>
+        <p>つけた瞬間から、肌になじんだ後まで。</p>
+      </div>
+      <div class="note-list">
+        <details open>
+          <summary><span>TOP</span> ビターオレンジ</summary>
+          <p>皮をひとひねりしたときの、ほろ苦く明るい香り。</p>
+        </details>
+        <details>
+          <summary><span>HEART</span> シダーウッド</summary>
+          <p>乾いた木肌を思わせる静かな香りが、柑橘の輪郭をやわらげます。</p>
+        </details>
+        <details>
+          <summary><span>BASE</span> ラブダナム</summary>
+          <p>穏やかな甘さをもつ樹脂の香りが、肌の近くに残ります。</p>
+        </details>
+      </div>
+    </section>
+    <section id="story" class="story" aria-labelledby="story-title">
+      <div>
+        <p class="meta">THE VELORA STORY</p>
+        <h2 id="story-title">日が傾くころ</h2>
+        <p>窓辺の木目が濃くなり、昼の光が少しずつほどけていく。VELORAは、その短い時間の空気を香りに閉じ込めました。</p>
+      </div>
+    </section>
+    <section id="shop" class="shop" aria-labelledby="shop-title">
+      <div><p class="meta">EAU DE PARFUM · 50 mL</p><h2 id="shop-title">Amber Hour</h2><p class="price">¥13,200 <small>税込</small></p></div>
+      <button class="buy" data-buy>購入する</button>
+    </section>
+  </main>
+  <footer><span class="wordmark">VELORA</span><small>架空ブランドのデモサイト</small></footer>
+  <dialog aria-labelledby="order-title">
+    <form method="dialog">
+      <button class="close" aria-label="閉じる" autofocus>×</button>
+      <p class="meta">ご注文内容</p>
+      <h2 id="order-title">Amber Hour</h2>
+      <p>オードパルファム · 50 mL</p>
+      <dl><dt>数量</dt><dd>1点</dd><dt>合計（税込）</dt><dd>¥13,200</dd></dl>
+      <p class="demo">デモ画面のため、決済はありません。</p>
+      <button class="buy">商品ページに戻る</button>
+    </form>
+  </dialog>
+  <script>
+    const order = document.querySelector('dialog');
+    document.querySelectorAll('[data-buy]').forEach(button => {
+      button.addEventListener('click', () => order.showModal());
+    });
+  </script>
+</body>
+</html>

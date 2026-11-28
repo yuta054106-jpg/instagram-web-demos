@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>映像制作スタジオの経営管理</title>
+<style>
+  *{box-sizing:border-box}
+  :root{font-family:"Yu Gothic UI",Meiryo,sans-serif;color:#152e29;background:#e9efeb;font-size:15px;color-scheme:light}
+  body{margin:0}
+  main{max-width:950px;margin:auto;padding:14px 16px 18px}
+  header{margin-bottom:10px}
+  header p{margin:0;color:#365e53;font-weight:700;font-size:13px}
+  h1{font-size:29px;line-height:1.15;letter-spacing:-.04em;margin:3px 0 5px}
+  header strong{font-size:15px}
+  .card{background:#fff;border:1px solid #c7d6ce;border-radius:13px;padding:7px 12px;margin-bottom:7px}
+  form,.controls,.ledger-head,.chart-head{display:flex;align-items:center;gap:8px}
+  .controls,.ledger-head,.chart-head{justify-content:space-between}
+  input,button,select{font:inherit;min-width:0;height:34px;border-radius:7px;border:1px solid #899f93}
+  input,select{background:#fff;color:#152e29;padding:0 7px}
+  input{width:100%}
+  button{cursor:pointer;padding:0 9px;background:#fff;color:inherit;white-space:nowrap;font-weight:700}
+  form button{flex:none}
+  form button,button[aria-pressed=true]{background:#174d40;color:#fff;border-color:#174d40}
+  input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #96551a;outline-offset:2px}
+  label,h2{font-size:14px;font-weight:700}
+  h2{margin:0}
+  form label{flex:none;line-height:1.1}
+  form small{display:block;font-size:10px;margin-top:3px;color:#48645b}
+  #feedback{margin:3px 0 0;min-height:17px;font-size:12px;color:#22604d;font-weight:700}
+  .controls{margin:0 0 7px}
+  .period{display:flex;gap:4px}
+  .period button{height:30px;font-size:13px}
+  #range{font-size:13px;font-weight:700}
+  .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}
+  .metric{background:#fff;border:1px solid #c7d6ce;border-radius:10px;padding:4px 9px 5px}
+  .metric span{display:block;font-weight:700;font-size:12px;color:#426158}
+  output{display:block;font-size:23px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+  .metric:nth-child(3){background:#174d40;color:#fff;border-color:#174d40}
+  .metric:nth-child(3) span{color:#e0eee6}
+  .legend{font-size:12px;font-weight:700;white-space:nowrap}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;background:#23775d;margin:0 3px 0 6px}
+  .legend i:last-of-type{background:#b87943}
+  .plot{display:flex;height:86px;margin-top:6px;gap:4px}
+  .axis{display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:#426158;text-align:right;width:31px;flex:none}
+  #bars{display:flex;flex:1;justify-content:space-around;border-bottom:1px solid #9eb2a9;background:linear-gradient(#c7d6ce 1px,transparent 1px) 0 0/100% 50%}
+  .group{height:100%;display:flex;align-items:end;justify-content:center;gap:4px;width:100%}
+  .bar{width:24%;max-width:28px;background:#23775d;border-radius:3px 3px 0 0}
+  .bar.expense{background:#b87943}
+  #ticks{display:flex;margin-left:35px;text-align:center;font-size:11px;font-weight:700}
+  #ticks span{flex:1}
+  .ledger-head{margin-bottom:6px}
+  #count{font-size:12px;font-weight:700}
+  .filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+  .ledger input,.ledger select{height:31px;font-size:13px}
+  #rows{list-style:none;padding:0;margin:4px 0 0;height:52px;overflow:auto}
+  #rows li{display:flex;align-items:center;gap:6px;min-height:25px;border-top:1px solid #e0e8e2;font-size:13px}
+  #rows time{color:#48645b}
+  #rows b{margin-left:auto;font-variant-numeric:tabular-nums}
+  footer{display:flex;justify-content:space-between;gap:5px;font-size:11px;color:#365e53;font-weight:700}
+  @media(min-width:740px){
+    main{padding-top:32px}
+    .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .plot{height:165px}
+    #rows{height:151px}
+  }
+  @media(max-width:350px){
+    main{padding-inline:10px}
+    h1{font-size:25px}
+    output{font-size:20px}
+  }
+  h1{letter-spacing:0}
+  input,button,select,.period button,.ledger input,.ledger select{height:48px}
+  button:active{background:#092d25;color:#fff;border-color:#092d25;box-shadow:inset 0 0 0 3px #86baa5}
+  form small,.axis,#ticks{font-size:13px}
+  .axis{width:40px}
+  #ticks{margin-left:44px}
+  .legend,#count,#feedback{font-size:13px}
+  .ledger input,.ledger select,#rows li{font-size:14px}
+  @media(prefers-contrast:more){
+    .card,.metric,input,button,select,#bars,#rows li{border-color:#152e29}
+    input,button,select{border-width:2px}
+    button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+    button:active{background:#000;color:#fff;box-shadow:inset 0 0 0 3px #fff}
+    input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #152e29}
+  }
+  /* Portrait recording layout for the same live controls. */
+  .story main{padding-top:108px}
+  .story header{margin-bottom:8px}
+  .story h1{margin-bottom:0}
+  .story header strong,.story form small,.story footer,.story #feedback,.story[data-scene=overview] .ledger{display:none}
+  .story .card{padding-block:4px;margin-bottom:4px}
+  .story .controls{margin-bottom:4px}
+  .story .metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:4px}
+  .story .metric{padding-inline:5px}
+  .story output{font-size:15px}
+  .story .plot{height:50px;margin-top:3px}
+  .story[data-scene=ledger] #entry,.story[data-scene=ledger] #feedback,
+  .story[data-scene=ledger] [aria-label="経営指標"],.story[data-scene=ledger] [aria-labelledby=chart-title]{display:none}
+  .story #rows{height:120px}
+  .story #rows li{min-height:30px}
+  .story-caption{margin:4px 0 0;padding:6px 12px;background:#163f35;color:white;border-radius:8px;font-size:16px;font-weight:700}
+</style>
+<main>
+  <header>
+    <p>映像制作スタジオ / 架空デモ</p>
+    <h1>経営管理ダッシュボード</h1>
+    <strong>売上を入力すると、数字とグラフがすぐ更新</strong>
+  </header>
+  <form class="card" id="entry">
+    <label for="amount">追加制作の売上<small>9/28 の明細に登録</small></label>
+    <input id="amount" name="amount" type="number" inputmode="numeric" min="1" max="100000000" step="1" placeholder="金額（円）" required>
+    <button type="submit">登録</button>
+  </form>
+  <p id="feedback" role="status">登録した売上を表示中の期間に反映</p>
+  <section aria-label="経営指標">
+    <div class="controls">
+      <span id="range"></span>
+      <div class="period" aria-label="集計期間">
+        <button type="button" data-period="4" aria-pressed="true">4週間</button>
+        <button type="button" data-period="1" aria-pressed="false">1週間</button>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><span id="sales-label">売上</span><output id="sales" aria-labelledby="sales-label"></output></div>
+      <div class="metric"><span id="expense-label">支出</span><output id="expense" aria-labelledby="expense-label"></output></div>
+      <div class="metric"><span id="profit-label">利益</span><output id="profit" aria-labelledby="profit-label"></output></div>
+      <div class="metric"><span id="margin-label">利益率</span><output id="margin" aria-labelledby="margin-label"></output></div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="chart-title">
+    <div class="chart-head"><h2 id="chart-title">売上・支出の推移</h2><span class="legend"><i></i>売上<i></i>支出</span></div>
+    <div class="plot"><div class="axis" aria-hidden="true"><span id="top"></span><span id="mid"></span><span>0</span></div><div id="bars" role="img"></div></div>
+    <div id="ticks" aria-hidden="true"></div>
+  </section>
+  <section class="card ledger" aria-labelledby="ledger-title">
+    <div class="ledger-head"><h2 id="ledger-title">取引明細</h2><span id="count" role="status"></span></div>
+    <div class="filters">
+      <input id="search" type="search" aria-label="明細名で検索" placeholder="明細名で検索">
+      <select id="kind" aria-label="取引種別"><option value="">全種別</option><option value="sales">売上</option><option value="expense">支出</option></select>
+    </div>
+    <ul id="rows" tabindex="0" aria-label="取引明細の一覧"></ul>
+  </section>
+  <footer><span>架空データ・この画面内のみ</span><span>業務システム制作のご相談はDMへ</span></footer>
+</main>
+<script>
+  const byId = id => document.getElementById(id);
+  const yen = new Intl.NumberFormat('ja-JP', {style:'currency', currency:'JPY'});
+  const money = amount => yen.format(amount);
+  const labels = {sales:'売上', expense:'支出'};
+  const transactions = [
+    [28,'編集案件','sales',200000], [27,'編集外注','expense',90000],
+    [26,'機材保守','expense',30000], [24,'スタジオ撮影','sales',100000],
+    [22,'カラー調整','sales',60000], [21,'機材レンタル','expense',20000],
+    [19,'採用動画','sales',330000], [17,'撮影外注','expense',180000],
+    [12,'展示映像','sales',240000], [10,'編集外注','expense',130000],
+    [5,'商品撮影','sales',280000], [3,'スタジオ利用','expense',140000]
+  ];
+  let period = 4;
+  const sum = (rows, kind) => rows.reduce((total, row) => total + (row[2] === kind ? row[3] : 0), 0);
+  const active = () => transactions.filter(([day]) => period === 4 || day >= 22);
+
+  function renderRows() {
+    const query = byId('search').value.trim().normalize('NFKC').toLowerCase();
+    const kind = byId('kind').value;
+    const rows = active().filter(row => (!kind || row[2] === kind) && row[1].normalize('NFKC').toLowerCase().includes(query));
+    byId('count').textContent = rows.length + '件';
+    byId('rows').innerHTML = rows.map(([day, name, type, amount]) =>
+      '<li><time>9/' + day + '</time><span>' + name + '</span><b aria-label="' + labels[type] + ' ' + money(amount) + '">' +
+      (type === 'expense' ? '−' : '+') + money(amount) + '</b></li>').join('') || '<li>該当する明細はありません</li>';
+    byId('rows').scrollTop = 0;
+  }
+
+  function render() {
+    const rows = active();
+    const sales = sum(rows, 'sales');
+    const expense = sum(rows, 'expense');
+    const profit = sales - expense;
+    byId('range').textContent = period === 4 ? '9/1 – 9/28' : '9/22 – 9/28';
+    byId('sales').textContent = money(sales);
+    byId('expense').textContent = money(expense);
+    byId('profit').textContent = money(profit);
+    byId('margin').textContent = sales ? (profit / sales * 100).toFixed(1) + '%' : '—';
+    const intervals = period === 4 ? [[1,7],[8,14],[15,21],[22,28]] : [[22,23],[24,25],[26,27],[28,28]];
+    const points = intervals.map(([start,end]) => {
+      const bucket = rows.filter(([day]) => day >= start && day <= end);
+      return {label:'9/' + start, sales:sum(bucket,'sales'), expense:sum(bucket,'expense')};
+    });
+    const maximum = Math.max(600000, Math.ceil(Math.max(...points.map(point => Math.max(point.sales, point.expense))) / 200000) * 200000);
+    byId('top').textContent = maximum / 10000 + '万';
+    byId('mid').textContent = maximum / 20000 + '万';
+    byId('bars').setAttribute('aria-label', points.map(point =>
+      point.label + ' 売上 ' + money(point.sales) + ' 支出 ' + money(point.expense)).join('、'));
+    byId('bars').innerHTML = points.map(point =>
+      '<div class="group"><div class="bar" style="height:' + (point.sales / maximum * 100) +
+      '%"></div><div class="bar expense" style="height:' + (point.expense / maximum * 100) + '%"></div></div>').join('');
+    byId('ticks').innerHTML = points.map(point => '<span>' + point.label + '</span>').join('');
+    renderRows();
+  }
+
+  document.querySelectorAll('[data-period]').forEach(button => button.addEventListener('click', () => {
+    period = Number(button.dataset.period);
+    document.querySelectorAll('[data-period]').forEach(choice => {
+      choice.setAttribute('aria-pressed', String(choice === button));
+    });
+    render();
+  }));
+  byId('entry').addEventListener('submit', event => {
+    event.preventDefault();
+    const amount = byId('amount').valueAsNumber;
+    transactions.unshift([28, '追加制作', 'sales', amount]);
+    event.currentTarget.reset();
+    byId('feedback').textContent = money(amount) + ' の売上を登録しました';
+    render();
+  });
+  byId('search').addEventListener('input', renderRows);
+  byId('kind').addEventListener('change', renderRows);
+  render();
+</script>
+</html>

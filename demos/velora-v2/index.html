@@ -1,0 +1,47 @@
+﻿<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amber Hour — VELORA</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="./index.html" aria-label="VELORA ホーム">VELORA</a><button class="quiet" id="buy">商品を見る ↗</button></header>
+<main>
+<section class="intro">
+<p class="eyebrow">EAU DE PARFUM / 50 ML</p>
+<h1>Amber <i>Hour</i></h1>
+<p class="tag">光が暮れる、香りがひらく。</p>
+</section>
+<section class="experience" aria-label="香りの移ろい">
+<div class="photo"><img src="amber-hour.webp" alt="斜めの光を受けるアンバーアワーの香水瓶"><div class="tint"></div><span class="stamp" id="time">00:00</span></div>
+<div class="notes">
+<p class="eyebrow">香りの移ろいを選ぶ</p>
+<div class="choices" role="group" aria-label="香りの段階">
+<button aria-pressed="true" data-note="0">01 開香</button><button aria-pressed="false" data-note="1">02 深まり</button><button aria-pressed="false" data-note="2">03 余韻</button>
+</div>
+<div aria-live="polite" class="description"><h2 id="note">Bitter Orange</h2><p id="copy">ほろ苦い橙の皮が、ひんやりと弾ける。</p></div>
+</div>
+</section>
+</main>
+<dialog aria-labelledby="order-title"><div class="dialog-head"><span class="eyebrow">VELORA / EAU DE PARFUM</span><button class="quiet" id="close" aria-label="閉じる">×</button></div><h2 id="order-title">Amber <i>Hour</i></h2><p>50 mL · ¥13,200</p><p class="demo">商品情報のプレビュー</p></dialog>
+<script>
+const notes = [
+  ['00:00','Bitter Orange','ほろ苦い橙の皮が、ひんやりと弾ける。'],
+  ['00:30','Black Tea','焙煎した紅茶が、静かに深みを増す。'],
+  ['03:00','Amber Resin','乾いた樹脂の甘さが、肌に淡く残る。']
+];
+const choices = [...document.querySelectorAll('[data-note]')];
+for (const button of choices) {
+  button.addEventListener('click', () => {
+    const index = Number(button.dataset.note);
+    document.documentElement.dataset.phase = index;
+    choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+    for (const [i, id] of ['time','note','copy'].entries()) {
+      document.getElementById(id).textContent = notes[index][i];
+    }
+  });
+}
+const dialog = document.querySelector('dialog');
+document.getElementById('buy').addEventListener('click', () => dialog.showModal());
+document.getElementById('close').addEventListener('click', () => dialog.close());
+</script>
+</html>

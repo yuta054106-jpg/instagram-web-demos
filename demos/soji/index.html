@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOJI — 素地建築設計室</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="site">
+<header class="mast">
+  <a class="wordmark" href="#home" aria-label="SOJI ホーム">SOJI<span>■</span></a>
+  <a class="mast-contact" href="#contact">設計の相談 <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+<section data-view="home">
+  <div class="hero-head">
+    <p class="eyebrow"><span>素地建築設計室</span><span>KYOTO, JP</span></p>
+    <h1 tabindex="-1">地形から、<br>建築を考える。</h1>
+  </div>
+  <figure class="hero">
+    <img src="assets/ridge.jpg" alt="斜面に張り出す打放しコンクリートの住宅">
+    <figcaption><a href="#ridge" id="featured"><span><small>FEATURED PROJECT / 01</small>稜線の家</span><span class="arrow" aria-hidden="true">↗</span></a></figcaption>
+  </figure>
+  <div class="intro">
+    <a class="index-link" href="#works">事例一覧 <span aria-hidden="true">↓</span></a>
+    <p>土地の傾斜、光の入り方、手に触れる素材。素地建築設計室は、住宅や小さな公共建築を手がける京都の設計事務所です。</p>
+  </div>
+  <section class="works" id="works" aria-labelledby="works-heading">
+    <p class="kicker">SELECTED WORKS</p>
+    <h2 id="works-heading" tabindex="-1">設計事例</h2>
+    <a class="work ridge" href="#ridge">
+      <img src="assets/ridge.jpg" alt="">
+      <span class="work-caption"><span><small>01 / 住宅</small>稜線の家</span><span class="arrow" aria-hidden="true">↗</span></span>
+    </a>
+    <a class="work coast" href="#coast">
+      <img src="assets/coast.jpg" alt="">
+      <span class="work-caption"><span><small>02 / 文化施設</small>潮の資料室</span><span class="arrow" aria-hidden="true">↗</span></span>
+    </a>
+  </section>
+  <section class="end">
+    <p class="kicker">CONTACT</p>
+    <h2>計画を聞かせて<br>ください。</h2>
+    <a class="action" href="#contact">設計の相談を始める <span aria-hidden="true">↗</span></a>
+  </section>
+</section>
+<section data-view="ridge" hidden>
+  <a class="back" data-back href="#works">← <span>事例一覧へ戻る</span></a>
+  <div class="project-head"><p class="kicker">PROJECT 01 / RESIDENCE</p><h1 tabindex="-1">稜線の家</h1></div>
+  <img class="project-image" src="assets/ridge.jpg" alt="深い軒と板型枠の跡が残るコンクリートの外壁">
+  <div class="project-body">
+    <dl><div><dt>用途</dt><dd>個人住宅</dd></div><div><dt>計画地</dt><dd>京都府</dd></div><div><dt>延床面積</dt><dd>128 m²</dd></div></dl>
+    <h2>斜面に暮らす。</h2>
+    <p>通りの高さに玄関を置き、居間を斜面の先へ張り出しました。深い軒が夏の光を遮り、冬には斜面からの光が室内に届きます。</p>
+    <a class="action" href="#contact" data-project="住宅の設計">住宅の設計を相談する <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<section data-view="coast" hidden>
+  <a class="back" data-back href="#works">← <span>事例一覧へ戻る</span></a>
+  <div class="project-head"><p class="kicker">PROJECT 02 / CULTURE</p><h1 tabindex="-1">潮の資料室</h1></div>
+  <img class="project-image" src="assets/coast.jpg" alt="海岸に沿って伸びるコンクリート造の資料室">
+  <div class="project-body">
+    <dl><div><dt>用途</dt><dd>資料展示室</dd></div><div><dt>計画地</dt><dd>神奈川県</dd></div><div><dt>延床面積</dt><dd>214 m²</dd></div></dl>
+    <h2>海と同じ高さで。</h2>
+    <p>海沿いの道に合わせ、平屋の展示室を低く延ばしました。閲覧席の横長の窓から、座ったまま潮位の変化が見えます。</p>
+    <a class="action" href="#contact" data-project="文化施設の設計">文化施設の設計を相談する <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<section data-view="contact" hidden>
+  <a class="back" data-back href="#home">← <span>前の画面へ戻る</span></a>
+  <div class="form-body">
+    <p class="kicker">CONTACT / DEMO</p>
+    <h1 tabindex="-1">設計の相談</h1>
+    <p>相談内容を選ぶと、デモ内で確認できます。</p>
+    <form id="inquiry">
+      <label for="project">相談の種類</label>
+      <select id="project" required>
+        <option value="">選択してください</option>
+        <option>住宅の設計</option><option>文化施設の設計</option><option>改修の相談</option>
+      </select>
+      <label for="phase">計画の段階</label>
+      <select id="phase" required>
+        <option value="">選択してください</option>
+        <option>構想段階</option><option>敷地を検討中</option><option>敷地が決定済み</option>
+      </select>
+      <button class="action" type="submit">入力内容を確認する <span aria-hidden="true">→</span></button>
+    </form>
+  </div>
+</section>
+<section data-view="confirm" hidden>
+  <a class="back" data-back href="#contact">← <span>入力へ戻る</span></a>
+  <div class="form-body">
+    <p class="kicker">REVIEW / DEMO</p>
+    <h1 tabindex="-1">相談内容の確認</h1>
+    <p>デモの確認画面です。外部への送信は行われません。</p>
+    <dl><div><dt>相談の種類</dt><dd id="review-project"></dd></div><div><dt>計画の段階</dt><dd id="review-phase"></dd></div></dl>
+    <a class="action" href="#home">トップへ戻る <span aria-hidden="true">↑</span></a>
+  </div>
+</section>
+</main>
+<footer><span>SOJI ARCHITECTS</span><span>架空の設計事務所</span></footer>
+</div>
+</body>
+</html>

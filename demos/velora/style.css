@@ -1,0 +1,63 @@
+:root { color-scheme: light; --paper: #f7efe5; --ink: #2e211a; --rust: #783b25; --rule: #d9c4b4; font-family: "Yu Gothic", Meiryo, sans-serif; color: var(--ink); background: var(--paper); }
+* { box-sizing: border-box; }
+body, h1, h2, p, dl, dd { margin: 0; }
+body { line-height: 1.7; }
+a { color: inherit; }
+button { font: inherit; cursor: pointer; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px clamp(18px, 5vw, 80px); min-height: 61px; border-bottom: 1px solid var(--rule); background: var(--paper); }
+.wordmark { font: 500 24px/1 Georgia, serif; letter-spacing: .14em; text-decoration: none; }
+nav { display: flex; align-items: center; gap: clamp(10px, 3vw, 46px); }
+nav a, .nav-buy { display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; font-size: 14px; text-decoration: none; }
+nav a:hover, nav a:focus-visible { text-decoration: underline; }
+.nav-buy { color: var(--rust); border: 1px solid var(--rust); padding: 0 12px; background: transparent; }
+.hero { display: grid; grid-template-columns: 1.08fr 1fr; min-height: 650px; }
+.hero img { width: 100%; height: 100%; max-height: 76vh; object-fit: cover; object-position: center 53%; display: block; }
+.intro { align-self: center; padding: clamp(34px, 6vw, 105px); }
+.meta { color: var(--rust); letter-spacing: .18em; font: 600 14px/1.4 Arial, sans-serif; }
+h1, #shop-title, #order-title { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.045em; line-height: 1; }
+h1 { margin: 12px 0 18px; font-size: clamp(54px, 7.6vw, 116px); }
+h2 { font-family: "Yu Mincho", serif; font-size: clamp(30px, 3.8vw, 56px); line-height: 1.25; font-weight: 500; margin: 10px 0 14px; }
+.tagline { font-size: 20px; margin-bottom: 5px; }
+.underlined { display: inline-block; padding: 9px 0 2px; text-underline-offset: 5px; color: var(--rust); }
+.notes { border-top: 1px solid var(--rule); padding: 70px clamp(24px, 8vw, 130px); display: grid; grid-template-columns: .85fr 1.15fr; gap: 24px; }
+.note-list { border-top: 1px solid var(--rule); }
+details { border-bottom: 1px solid var(--rule); }
+details p { padding: 0 24px 13px 0; }
+summary { list-style: none; display: grid; grid-template-columns: 66px 1fr 18px; align-items: center; gap: 8px; cursor: pointer; padding: 12px 0; min-height: 49px; font-weight: 600; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--rust); }
+details[open] summary::after { content: "−"; }
+summary span { font: 600 14px Arial, sans-serif; letter-spacing: .09em; color: var(--rust); }
+.story { background: #503223; color: #fff1e3; padding: 65px clamp(24px, 8vw, 130px); }
+.story div { max-width: 53ch; }
+.story .meta { color: #ffccad; }
+.shop { padding: 50px clamp(24px, 8vw, 130px); display: flex; justify-content: space-between; align-items: center; gap: 22px; }
+#shop-title, #order-title { font-size: clamp(39px, 5vw, 62px); }
+.price { font-size: 20px; }
+.price small { font-size: 14px; }
+.buy { min-height: 48px; border: 0; background: var(--rust); color: white; padding: 9px 26px; }
+.buy:hover { background: #582a1a; }
+footer { border-top: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px clamp(18px, 5vw, 80px); }
+footer small { font-size: 14px; }
+dialog { border: 1px solid var(--rule); color: var(--ink); background: var(--paper); width: min(440px, calc(100% - 32px)); padding: 27px; }
+dialog::backdrop { background: #26150fc4; }
+dialog form > .buy { width: 100%; }
+.close { position: absolute; top: 8px; right: 8px; width: 42px; height: 42px; border: 0; background: transparent; font-size: 24px; color: var(--ink); }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 15px; border-block: 1px solid var(--rule); padding: 13px 0; margin: 14px 0; }
+dd { text-align: right; }
+.demo { margin-bottom: 14px; }
+:focus-visible { outline: 2px solid #ad622f; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .hero { display: block; min-height: auto; }
+  .hero img { height: clamp(215px, 82vw, 430px); }
+  .intro { padding: 24px 22px 28px; }
+  h1 { margin-bottom: 9px; }
+  .notes { grid-template-columns: 1fr; gap: 17px; padding: 30px 22px; }
+  .story, .shop { padding: 30px 22px; }
+  .shop { display: block; }
+  .shop .buy { width: 100%; margin-top: 12px; }
+}
+@media (max-width: 350px) {
+  header { padding-inline: 12px; }
+  .wordmark { font-size: 21px; }
+}
