@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#a9ebe1">
+<title>波間ジェラート｜4つ選べるギフト箱</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="shop.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><span class="mark" aria-hidden="true">≈</span><div>波間ジェラート<small>NAMI GELATO</small></div></div>
+  <a href="#cart">カート <span id="badge">0</span></a>
+</header>
+<main>
+  <section class="gift" aria-labelledby="title">
+    <div class="intro">
+      <p class="eyebrow">NAMI GELATO GIFT BOX</p>
+      <h1 id="title">４つの味を、<br>ひと箱に。</h1>
+      <p class="price">¥2,480 <small>税込 / 4個入り</small></p>
+      <div class="hero-art" aria-hidden="true"><i class="scoop milk"></i><i class="scoop berry"></i><i class="scoop lemon"></i></div>
+    </div>
+    <div class="tray">
+      <div class="section-line"><h2>ギフト箱</h2><strong id="count">0 / 4</strong></div>
+      <div id="slots" class="slots" role="group" aria-label="ギフト箱の4枠"></div>
+      <p id="hint">下の売り場から味を選んでください。</p>
+      <div class="tray-actions">
+        <button id="remove-slot" type="button" aria-disabled="true">枠から外す</button>
+        <button id="add-cart" class="primary" type="button" aria-describedby="hint" aria-disabled="true">カートに入れる</button>
+      </div>
+    </div>
+  </section>
+  <section class="market" aria-labelledby="flavors">
+    <div class="section-line"><h2 id="flavors" tabindex="-1">味を選ぶ</h2><span id="matches"></span></div>
+    <div class="filters" role="group" aria-label="味の絞り込み">
+      <button type="button" data-filter="fruit" aria-pressed="false">果実</button>
+      <button type="button" data-filter="milk" aria-pressed="false">ミルク</button>
+      <button type="button" data-filter="nut" aria-pressed="false">ナッツ</button>
+      <button type="button" id="reset" aria-disabled="true">解除</button>
+    </div>
+    <div id="products" class="products"></div>
+    <div id="empty" hidden><p>この組み合わせに該当する味はありません。</p><button id="empty-reset" type="button">絞り込みを解除</button></div>
+  </section>
+  <section class="cart" id="cart" aria-labelledby="cart-title">
+    <div class="section-line"><h2 id="cart-title" tabindex="-1">カート</h2><p>ギフト箱 <span id="cart-count">0</span> 点</p></div>
+    <p id="cart-empty">カートは空です。</p>
+    <div id="cart-items"></div>
+    <p class="total"><strong>小計</strong> <strong id="subtotal">¥0</strong></p>
+  </section>
+  <p id="status" class="visually-hidden" role="status"></p>
+</main>
+<footer>波間ジェラートは架空のショップです。<br>商品写真はAIで生成しています。</footer>
+</body>
+</html>
