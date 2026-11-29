@@ -1,0 +1,117 @@
+.demo-access {
+  --access-accent: var(--accent, #805935);
+  --access-rule: var(--rule, #cfc4b4);
+  --access-panel: var(--paper, #f4efe5);
+  --access-text: var(--ink, #272520);
+  color: inherit;
+  padding-block: 1.5rem;
+  border-block-start: 1px solid var(--access-rule);
+}
+
+.store .demo-access {
+  --access-accent: #ffe2ba;
+  --access-rule: #8d7760;
+  --access-panel: #26211c;
+  --access-text: #f4eadb;
+  margin-top: 1.75rem;
+  padding-bottom: 0;
+}
+
+.demo-access--luneve {
+  max-width: 29rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  background: var(--paper);
+}
+
+.demo-access--volt {
+  --access-accent: var(--lime);
+  --access-rule: var(--ink-muted);
+  --access-panel: var(--black);
+  --access-text: var(--white);
+  padding-inline: var(--gutter);
+}
+
+.demo-access h2, .demo-access h3 { margin: 0 0 .5rem; font-size: 1.375rem; line-height: 1.5; }
+.demo-access-facts { display: grid; gap: .5rem; margin: .75rem 0 1rem; }
+.demo-access-facts div { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .5rem; }
+.demo-access-facts dt { font-weight: 700; }
+.demo-access-facts dd { margin: 0; overflow-wrap: anywhere; }
+.demo-access .demo-access-note { font-size: .875rem; line-height: 1.65; margin: 0 0 1rem; }
+.demo-access-actions { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+
+.demo-access-button, .access-dialog-close {
+  appearance: none;
+  min-height: 3rem;
+  padding: .5rem .75rem;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: var(--access-accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: .9375rem;
+  line-height: 1.4;
+  touch-action: manipulation;
+}
+
+.demo-access--luneve .demo-access-button { border-radius: .5rem; }
+.brand-detail:has(.demo-access-jump) { align-items: center; }
+.demo-access-button:active, .access-dialog-close:active { border-style: dashed; }
+.demo-access-button:focus-visible, .access-dialog-close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.demo-access-jump {
+  background: transparent;
+  border: 0;
+  min-height: 3rem;
+  min-width: 3rem;
+  padding: 0 .25rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.demo-access-jump:not([hidden]) { display: inline-block; }
+
+dialog.access-dialog {
+  box-sizing: border-box;
+  inline-size: min(28rem, calc(100% - 2rem));
+  max-inline-size: none;
+  max-block-size: calc(100% - 2rem);
+  padding: 1rem;
+  margin: auto;
+  color: var(--access-text);
+  background: var(--access-panel);
+  border: 1px solid var(--access-rule);
+  line-height: 1.6;
+  overflow: auto;
+}
+
+dialog.access-dialog::backdrop { background: #171411a8; }
+.access-dialog h2 { margin: 0 0 .5rem; font-size: 1.375rem; letter-spacing: normal; line-height: 1.4; }
+.access-dialog p { font-size: .9375rem; margin: 0 0 .75rem; }
+.access-dialog-close { width: 100%; margin-top: 1rem; }
+.access-diagram {
+  box-sizing: border-box;
+  list-style: none;
+  padding: .75rem 1rem;
+  margin: .5rem 0;
+  border: 1px solid var(--access-rule);
+  font-size: .9375rem;
+}
+.access-diagram li { position: relative; padding: .3rem 0 .6rem 1.25rem; overflow-wrap: anywhere; }
+.access-diagram li::before {
+  content: "";
+  position: absolute;
+  inset: .65rem auto auto .1rem;
+  block-size: .55rem;
+  inline-size: .55rem;
+  border: 2px solid var(--access-accent);
+  border-radius: 50%;
+}
+.access-diagram li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: 1.25rem auto -.6rem .34rem;
+  border-inline-start: 1px dashed var(--access-accent);
+}
+.access-diagram li:last-child { font-weight: 700; }
+.access-directions { padding-inline-start: 1.35rem; margin-block: .5rem; }
+.access-directions li { margin-bottom: .4rem; overflow-wrap: anywhere; }
