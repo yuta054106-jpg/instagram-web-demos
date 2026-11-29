@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light;
+  --slate: #27333e;
+  --ink: #202a33;
+  --mute: #4e5b65;
+  --paper: #f7f5ec;
+  --line: #a8aaa2;
+  --yellow: #ffe052;
+  --mono: ui-monospace, Consolas, monospace;
+  font: 100%/1.55 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--slate); color: var(--ink); }
+main { max-inline-size: 30rem; margin-inline: auto; padding: 0 1rem 1rem; }
+.mast { color: var(--paper); padding: 1rem 0 1.15rem; }
+.brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; }
+.mark { border: 1px solid; padding: 0 .4rem; font-size: 1.25rem; line-height: 1.1; }
+.brand small { margin-inline-start: auto; border: 1px solid; padding: .125rem .5rem; font-weight: 400; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 2.25rem; line-height: 1.15; margin-top: .8rem; }
+h2 { font-size: 1.375rem; line-height: 1.25; }
+.paper { padding: 1rem; background: var(--paper); border-radius: 3px; }
+.section-head, .result-head, .job, .route, .actions, .search-row {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+}
+.section-head { padding-bottom: .45rem; border-bottom: 3px double var(--ink); }
+.count { white-space: nowrap; }
+.count strong { font: 700 1.9rem/1 var(--mono); }
+.job { min-height: 3.75rem; padding-block: .45rem; border-bottom: 1px dashed var(--line); }
+.job:last-child { border-bottom: 0; padding-bottom: 0; }
+.job > div, .route > div { min-width: 0; overflow-wrap: anywhere; }
+.code { display: block; font: 700 1.125rem/1.25 var(--mono); }
+.meta { color: var(--mute); font-size: .875rem; }
+.stamp { font-size: .875rem; padding: .12rem .4rem; border: 1px solid; white-space: nowrap; }
+.ledger { margin-top: .75rem; }
+.search-row { margin-top: .65rem; }
+.search-row label { flex: 1; min-width: 0; }
+.filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; margin-top: .5rem; }
+.filters label { font-size: .875rem; }
+.result-head { color: var(--mute); font-size: .875rem; border-bottom: 2px solid var(--ink); }
+.route { padding-block: .6rem; border-bottom: 1px solid var(--line); align-items: start; }
+.route:last-child { border-bottom: 0; padding-bottom: 0; }
+.empty { padding: .75rem 0 0; }
+button, input, select { font: inherit; color: inherit; min-height: 48px; border: 1px solid var(--mute); border-radius: 3px; background: transparent; }
+button { padding: .35rem .6rem; font-weight: 700; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
+input, select { width: 100%; min-width: 0; padding-inline: .55rem; font-size: 1rem; }
+input::-webkit-search-cancel-button { display: none; }
+button.primary { background: var(--yellow); color: var(--ink); border-color: var(--ink); }
+button:disabled { background: transparent; color: var(--mute); cursor: default; border-style: dashed; }
+button:active:not(:disabled) { transform: translateY(1px); }
+:focus-visible { outline: 3px solid #276a94; outline-offset: 2px; }
+#clear-filters { border-color: transparent; text-decoration: underline; }
+#notice:not(:empty) { border-left: 3px solid var(--ink); padding: .5rem; margin-top: .5rem; font-weight: 700; }
+footer { text-align: right; padding-top: .75rem; color: var(--paper); }
+footer button { border-color: currentColor; }
+dialog { width: min(calc(100% - 2rem), 26rem); max-height: calc(100% - 2rem); padding: 1rem; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); }
+dialog::backdrop { background: rgb(25 34 42 / 75%); }
+dialog p { margin-top: .5rem; }
+fieldset { margin: .75rem 0; padding: .25rem .6rem; border: 1px dashed var(--mute); min-inline-size: 0; }
+.choice { display: flex; gap: .55rem; align-items: center; padding: .4rem 0; min-height: 48px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.choice:last-child { border-bottom: 0; }
+.choice:has(:checked) { font-weight: 700; }
+.choice input { width: 1.1rem; height: 1.1rem; min-height: auto; flex: none; margin: 0; accent-color: var(--ink); }
+.actions .primary { flex: 1; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { button:active:not(:disabled) { transform: none; } }
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+  button:disabled { color: GrayText; }
+  .choice:has(:checked) { outline: 1px solid Highlight; outline-offset: -1px; }
+}
+@media (prefers-contrast: more) { :root { --line: #50545a; } }
+@media (prefers-reduced-transparency: reduce) { dialog::backdrop { background: #19222a; } }
