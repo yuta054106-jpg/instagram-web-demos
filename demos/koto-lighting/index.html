@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="壁・天井・卓上の照明を光色で選び、点灯イメージを比較できる架空の照明店。">
+  <meta name="theme-color" content="#121211">
+  <title>鉱灯 KOTO｜照明店</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./shop.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <button type="button" class="brand" id="home" aria-label="鉱灯 KOTO 商品一覧">
+      <span class="mark" aria-hidden="true"></span><span>鉱灯 <b>KOTO</b></span>
+    </button>
+    <button type="button" id="open-cart">カート <span id="count">0</span></button>
+  </header>
+  <main>
+    <section id="catalog">
+      <div class="hero">
+        <img src="./assets/wall.webp" alt="" width="800" height="900" fetchpriority="high">
+        <div class="hero-meta"><span>照明器具 / 01–03</span><span>光色比較</span></div>
+        <div class="hero-title">
+          <h1 tabindex="-1">陰影を、<br>選ぶ。</h1>
+          <p>壁・天井・卓上を照らす三つの灯り。</p>
+        </div>
+      </div>
+      <section class="collection" aria-labelledby="catalog-title">
+        <div class="section-title"><h2 id="catalog-title">照明を選ぶ</h2><span id="results" role="status"></span></div>
+        <div id="filters" class="choices" role="group" aria-label="光色で絞り込む"></div>
+        <ul id="products" class="products"></ul>
+      </section>
+    </section>
+    <section id="detail" hidden aria-labelledby="detail-title">
+      <div class="view-head"><button id="back-catalog" type="button">← 一覧に戻る</button><span id="detail-index"></span></div>
+      <div class="preview" id="preview">
+        <img id="detail-image" alt="" width="800" height="900">
+        <span id="preview-label" class="preview-label"></span>
+      </div>
+      <div class="detail-content">
+        <div class="section-title"><h1 id="detail-title" tabindex="-1"></h1><span id="detail-price"></span></div>
+        <p id="detail-copy"></p>
+        <fieldset><legend>点灯色を選ぶ</legend><div id="colors" class="choices"></div></fieldset>
+        <p id="spec" class="spec" aria-live="polite"></p>
+        <p class="note">光色は架空の比較イメージです。実際の照度・製品性能を示すものではありません。</p>
+        <button type="button" id="add" class="primary">選んだ仕様をカートに追加</button>
+      </div>
+    </section>
+    <section id="cart" hidden aria-labelledby="cart-title">
+      <div class="view-head"><button id="back-shop" type="button">← 買い物に戻る</button></div>
+      <div class="cart-content">
+        <div class="section-title"><h1 id="cart-title" tabindex="-1">カート</h1></div>
+        <ul id="items"></ul>
+        <p id="empty">カートは空です。</p>
+        <div class="subtotal"><span>小計</span><strong id="subtotal">￥0</strong></div>
+        <p class="note">体験用のカートです。購入手続きやお支払いはありません。</p>
+      </div>
+    </section>
+  </main>
+  <footer><span>鉱灯 KOTO</span><span>架空の照明店 · AI生成画像</span></footer>
+  <div id="feedback" class="feedback" role="status"></div>
+</body>
+</html>
