@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="架空の小規模映画館 CIRCA SCREEN の上映案内と模擬予約。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>CIRCA SCREEN｜上映・座席予約デモ</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="wordmark" href="./index.html">CIRCA <span>SCREEN</span></a>
+    <a href="#access">来館案内 <span aria-hidden="true">↘</span></a>
+  </header>
+  <main>
+    <div id="schedule" class="stage">
+      <div class="art" aria-hidden="true"><div class="orbit"></div><span>THE FAR SIGNAL</span></div>
+      <section class="feature" aria-labelledby="film">
+        <p class="eyebrow">単館上映 <span>／</span> 93分</p>
+        <h1 id="film">遠い灯の周波数</h1>
+        <p>夜の無人駅で、拾った無線機が明日の声を受信する。ひとつの返事が、街の行方を変えていく。</p>
+      </section>
+      <section aria-labelledby="times">
+        <div class="section-header"><h2 id="times">上映スケジュール</h2><span>12/12 土</span></div>
+        <div id="shows"></div>
+        <p class="note">全席指定・各回1席を選べます。</p>
+      </section>
+    </div>
+
+    <section id="booking" class="stage" aria-labelledby="step-title" hidden>
+      <button id="back" class="back" type="button">← 上映回を変更</button>
+      <p class="eyebrow" id="step"></p>
+      <h1 id="step-title" tabindex="-1"></h1>
+      <p id="session" class="session"></p>
+      <div id="seat-panel">
+        <div class="screen">スクリーン</div>
+        <div id="seats" class="seats" role="group" aria-label="座席表"></div>
+        <p class="legend"><span>□ 空席</span><span>× 予約済み</span><span>✓ 選択中</span></p>
+        <p id="selection" class="selection" role="status"></p>
+      </div>
+      <div id="summary" class="ticket" hidden>
+        <div class="ticket-brand">CIRCA SCREEN <span id="ticket-status"></span></div>
+        <dl>
+          <div><dt>作品</dt><dd>遠い灯の周波数</dd></div>
+          <div><dt>上映</dt><dd id="ticket-show"></dd></div>
+          <div><dt>座席</dt><dd id="ticket-seat"></dd></div>
+        </dl>
+      </div>
+      <p id="demo-note" class="note" hidden>模擬予約デモです。個人情報の入力、送信、決済はありません。</p>
+      <button id="next" class="primary" type="button" disabled>予約内容を確認</button>
+    </section>
+
+    <section id="access" aria-labelledby="access-title">
+      <p class="eyebrow">CIRCA SCREEN</p>
+      <h2 id="access-title" tabindex="-1">来館案内</h2>
+      <address>灯架市 月渡町 2-8-3（架空）</address>
+      <p>月渡駅 北口から徒歩5分</p>
+      <div class="access-actions">
+        <button type="button" data-guide="map">地図を表示</button>
+        <button type="button" data-guide="route">現在地からの経路案内</button>
+      </div>
+      <p class="note">模擬表示です。経路は架空の月渡駅から始まります。</p>
+    </section>
+  </main>
+  <footer>架空の映画館・予約デモ</footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="section-header"><h2 id="guide-title"></h2><button id="close" type="button" autofocus>閉じる</button></div>
+    <p class="note">模擬表示 · 月渡駅 北口から徒歩5分</p>
+    <div class="map" id="map" aria-label="月渡駅の北口から劇場までの模式図" role="img">
+      <span>月渡駅 北口</span><i aria-hidden="true"></i><span>CIRCA SCREEN</span>
+    </div>
+    <ol id="route"><li>月渡駅の北口を出る。</li><li>灯架通りを北へ進む。</li><li>月渡広場の角を右へ曲がると映画館。</li></ol>
+  </dialog>
+</body>
+</html>
