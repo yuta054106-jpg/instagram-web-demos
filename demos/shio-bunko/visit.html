@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="潮文庫は海辺の小さな文庫を題材にした架空のウェブデモです。">
+  <title>来館案内｜潮文庫</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./access-guide.css">
+  <script src="./access-guide.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="mast">
+    <a class="brand" href="./index.html">潮文庫</a>
+    <nav aria-label="目次"><a href="./exhibit.html">展示</a><a href="./events.html">イベント</a><a href="./visit.html" aria-current="page">来館案内</a></nav>
+  </header>
+  <main id="main" tabindex="-1">
+
+    <section class="sheet" data-access data-access-name="潮文庫" data-access-landmark="帆待小橋" data-access-step="海沿いの潮見通りを直進し、帆待小橋を渡ります。">
+      <h1>来館案内</h1>
+      <dl class="facts">
+        <div><dt>開館</dt><dd>金・土・日 11:00–17:00</dd></div>
+        <div><dt>住所</dt><dd>帆待町 潮見通り 2-7（架空）</dd></div>
+        <div><dt>最寄り駅</dt><dd data-access-station>帆待駅（架空）</dd></div>
+        <div><dt>出口</dt><dd data-access-exit>海側口</dd></div>
+        <div><dt>徒歩</dt><dd data-access-walk>約6分</dd></div>
+      </dl>
+      <p id="access-note">地図と経路は模擬表示です。経路は架空の帆待駅から始まり、端末の位置情報は使いません。</p>
+      <div class="visit-actions">
+        <button class="action" type="button" data-access-mode="map" aria-haspopup="dialog" aria-controls="access-dialog" aria-describedby="access-note" hidden>地図を表示</button>
+        <button class="text-link" type="button" data-access-mode="route" aria-haspopup="dialog" aria-controls="access-dialog" aria-describedby="access-note" hidden>現在地からの経路案内</button>
+      </div>
+    </section>
+  </main>
+  <footer><a href="./index.html">潮文庫</a><p>架空の文庫を題材としたウェブデモです。</p></footer>
+</body>
+</html>

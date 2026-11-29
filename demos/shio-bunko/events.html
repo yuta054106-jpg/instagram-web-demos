@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="潮文庫は海辺の小さな文庫を題材にした架空のウェブデモです。">
+  <title>12月のイベント｜潮文庫</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./events.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="mast">
+    <a class="brand" href="./index.html">潮文庫</a>
+    <nav aria-label="目次"><a href="./exhibit.html">展示</a><a href="./events.html" aria-current="page">イベント</a><a href="./visit.html">来館案内</a></nav>
+  </header>
+  <main id="main" tabindex="-1">
+
+    <section class="sheet">
+      <p class="kicker">開催日を選ぶ</p>
+      <h1>12月のイベント</h1>
+      <nav class="dates" aria-label="開催日">
+        <a href="?day=12">12日<span>土</span></a><a href="?day=13">13日<span>日</span></a><a href="?day=19">19日<span>土</span></a>
+      </nav>
+      <p id="schedule-status" class="visually-hidden" role="status"></p>
+      <div id="schedule">
+        <h2 id="selected-day">12月12日（土）</h2>
+        <div class="agenda" data-day="12"><time datetime="2026-12-12T14:00">14:00</time><a href="./reading.html">波音を読む会</a></div>
+        <div class="agenda" data-day="19" hidden><time datetime="2026-12-19T11:30">11:30</time><a href="./bookmaking.html">掌におさまる本づくり</a></div>
+        <p class="empty" data-day="13" hidden>この日のイベントはありません。文庫は11:00から開館します。</p>
+      </div>
+    </section>
+  </main>
+  <footer><a href="./index.html">潮文庫</a><p>架空の文庫を題材としたウェブデモです。</p></footer>
+</body>
+</html>
