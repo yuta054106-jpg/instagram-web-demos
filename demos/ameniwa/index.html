@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>雨庭 AMENIWA｜雨水活用キット</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./trial.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <div class="identity"><span>雨庭 <small lang="en">AMENIWA</small></span><span>架空の商品デモ</span></div>
+    <p class="kind">庭の雨水活用キット</p>
+    <h1>降った雨を、<br>庭の一杯に。</h1>
+    <img src="./rain-garden.jpg" width="768" height="1152" alt="雨の軒下に置いた青緑の貯水タンクと濡れたシダの葉">
+    <p class="pitch">屋根に降った雨をタンクに貯めて、庭の鉢の水やりへ。</p>
+    <a class="action" href="#trial">わが家の雨で試す <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <section class="trial" aria-labelledby="trial">
+    <h2 id="trial" tabindex="-1">一雨で、どのくらい？</h2>
+    <p>屋根と雨量、鉢の数を入れると、タンクに貯まる水と水やりの目安が変わります。</p>
+    <noscript><p>試算には JavaScript が必要です。</p></noscript>
+    <form hidden>
+      <div class="controls">
+        <label for="roof">雨を集める屋根</label>
+        <div class="entry"><input id="roof" type="number" inputmode="numeric" min="1" max="100" step="1" value="12" required aria-describedby="roof-hint"><span>m²</span></div>
+        <small id="roof-hint">1〜100 m²（整数）</small>
+        <label for="rain">一雨の雨量</label>
+        <div class="entry"><input id="rain" type="number" inputmode="numeric" min="0" max="100" step="1" value="5" required aria-describedby="rain-hint"><span>mm</span></div>
+        <small id="rain-hint">0〜100 mm（整数）</small>
+        <label for="pots">水やりする鉢</label>
+        <div class="entry"><select id="pots">
+          <option value="1">1 鉢</option>
+          <option value="3" selected>3 鉢</option>
+          <option value="6">6 鉢</option>
+        </select></div>
+      </div>
+      <div role="status"><p class="error" id="error" hidden></p></div>
+      <output class="result" for="roof rain pots" aria-live="polite" aria-atomic="true">
+        <span class="label">空のタンクに貯まる水</span>
+        <span class="volume"><strong id="litres">48</strong> L</span>
+        <span id="usage">3鉢にまとめて水やり 約32回分</span>
+        <span id="capacity" hidden>80 Lのタンク上限に達します。</span>
+      </output>
+      <button type="reset">初期値に戻す</button>
+    </form>
+    <details>
+      <summary>試算の前提</summary>
+      <p>屋根面積（m²）× 雨量（mm）× 0.8。空の80 Lタンクを想定し、貯水量は80 Lまで。1回の水やりは1鉢あたり0.5 Lと仮定し、回数は切り捨てます。水やり量は植物や土の状態に合わせてください。飲用は想定していません。</p>
+    </details>
+  </section>
+  <footer>雨庭 AMENIWA は架空の商品です。試算は仮定に基づく概算です。</footer>
+</main>
+</body>
+</html>
