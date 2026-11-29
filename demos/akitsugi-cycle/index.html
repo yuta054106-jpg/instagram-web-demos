@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>灯継サイクル｜自転車整備工房</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./access-guide.css">
+<script defer src="./app.js"></script>
+<script defer src="./access-guide.js"></script>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <span class="brand"><span class="hub" aria-hidden="true"></span> 灯継サイクル</span>
+    <a href="#visit">店舗案内 <span aria-hidden="true">↘</span></a>
+  </header>
+  <section class="intro" aria-labelledby="home-title">
+    <p class="eyebrow">AKITSUGI CYCLE WORKSHOP</p>
+    <h1 id="home-title">街乗り自転車の<br>整備工房。</h1>
+    <figure>
+      <img src="./workshop.webp" alt="修理スタンドに載った自転車と、工具が並ぶ工房" width="960" height="720" fetchpriority="high">
+      <figcaption>工房イメージ（AI生成）</figcaption>
+    </figure>
+    <div class="ticket">
+      <div>
+        <h2>持ち込み相談札</h2>
+        <p>気になる箇所を選び、窓口で伝える項目をまとめます。</p>
+      </div>
+      <button class="primary" type="button" data-open="consult">点検の相談をまとめる <span aria-hidden="true">↗</span></button>
+    </div>
+  </section>
+  <section class="bench" aria-labelledby="services-title">
+    <h2 id="services-title">整備メニュー</h2>
+    <ul class="service-list">
+      <li><button type="button" data-open="wheel"><span class="tag">W</span><span><strong>車輪まわり</strong><small>タイヤ・車輪</small></span><span aria-hidden="true">＋</span></button></li>
+      <li><button type="button" data-open="brake"><span class="tag">B</span><span><strong>ブレーキまわり</strong><small>レバー・制動部品</small></span><span aria-hidden="true">＋</span></button></li>
+      <li><button type="button" data-open="drive"><span class="tag">D</span><span><strong>駆動まわり</strong><small>チェーン・変速</small></span><span aria-hidden="true">＋</span></button></li>
+    </ul>
+  </section>
+  <section id="visit" class="visit access-guide" data-access data-access-name="灯継サイクル" data-access-landmark="灯継通りの時計台" data-access-step="灯継通りの時計台を目印にして、工房のある路地へ進む">
+    <h2 tabindex="-1">店舗案内</h2>
+    <dl>
+      <div><dt>住所</dt><dd>架空市 灯継町 3-8</dd></div>
+      <div><dt>最寄り</dt><dd><span data-access-station>灯継坂駅</span> <span data-access-exit>東口</span>から<span data-access-walk>徒歩4分</span></dd></div>
+    </dl>
+    <p>地図と経路は模擬表示です。経路は架空の駅から始まります。</p>
+    <div class="demo-access-actions">
+      <button class="demo-access-button" type="button" data-access-mode="map" aria-haspopup="dialog" hidden>地図を表示</button>
+      <button class="demo-access-button" type="button" data-access-mode="route" aria-haspopup="dialog" hidden>現在地からの経路案内</button>
+    </div>
+  </section>
+  <footer>架空の工房を使った操作デモ</footer>
+</main>
+
+<dialog class="work-dialog" aria-labelledby="panel-title">
+  <button type="button" class="back" id="panel-back">← 整備メニューへ</button>
+  <h2 id="panel-title" tabindex="-1"></h2>
+  <div id="detail" hidden>
+    <p id="detail-copy"></p>
+    <dl><dt>相談できる架空の部品</dt><dd id="detail-part"></dd></dl>
+  </div>
+  <div id="consult" hidden>
+    <p>店頭で伝えたい項目を選んでください。この札は相談用のデモです。診断、安全保証、作業手順、予約、決済、外部送信はできません。</p>
+    <fieldset>
+      <legend>相談する項目</legend>
+      <label><input type="checkbox" value="車輪まわり">車輪まわり</label>
+      <label><input type="checkbox" value="ブレーキまわり">ブレーキまわり</label>
+      <label><input type="checkbox" value="駆動まわり">駆動まわり</label>
+    </fieldset>
+    <button type="button" id="confirm" class="primary">選んだ内容を確認</button>
+  </div>
+  <div id="summary" hidden>
+    <p id="empty">選択した項目はありません。</p>
+    <ul id="selected"></ul>
+    <button type="button" id="edit" class="primary">項目を選び直す</button>
+  </div>
+</dialog>
+</body>
+</html>
