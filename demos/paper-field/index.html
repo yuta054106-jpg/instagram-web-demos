@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ed">
+  <title>余白標本 PAPER FIELD</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <span>PAPER FIELD</span><span>PRINT SPECIMEN</span>
+    </header>
+    <section aria-labelledby="title">
+      <h1 id="title">余白標本</h1>
+      <p class="intro">紙を選び、色を刷る。架空の印刷見本帖。</p>
+      <figure id="preview" data-paper="white" data-ink="pink">
+        <div class="press" aria-hidden="true">
+          <span class="press-mark">×</span>
+          <div class="sheet">
+            <div class="imprint">
+              <span class="edition">PAPER FIELD<br>SPECIMEN 01</span>
+              <div class="motif"></div>
+              <span class="plate-label"><span>FIG. 01</span><span>余白のかたち</span></span>
+            </div>
+          </div>
+          <span class="press-mark bottom">×</span>
+        </div>
+        <figcaption>
+          <p id="selection" role="status" aria-atomic="true">
+            <strong id="combination">上質紙 / マゼンタ</strong>
+            <span id="description">白くさらりとした紙。鮮やかな発色と細い線を見比べやすい。</span>
+          </p>
+          <p class="note">画面の見本は実際の印刷色を保証しません。</p>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="controls" aria-label="見本の条件">
+      <fieldset>
+        <legend>見本紙</legend>
+        <div class="options paper-options">
+          <label><input type="radio" name="paper" value="white" checked><span>上質紙</span></label>
+          <label><input type="radio" name="paper" value="cotton"><span>コットン紙</span></label>
+          <label><input type="radio" name="paper" value="kraft"><span>クラフト紙</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>刷り色</legend>
+        <div class="options">
+          <label><input type="radio" name="ink" value="pink" checked><span><i class="pink"></i>マゼンタ</span></label>
+          <label><input type="radio" name="ink" value="lime"><span><i class="lime"></i>黄緑</span></label>
+        </div>
+      </fieldset>
+      <button id="review" type="button">問い合わせ内容を確認 <span aria-hidden="true">↗</span></button>
+      <p class="note">問い合わせはデモ内で完結します。</p>
+    </section>
+    <noscript><p>見本を切り替えるにはJavaScriptを有効にしてください。</p></noscript>
+  </main>
+  <dialog aria-labelledby="review-title" aria-describedby="review-note">
+    <h2 id="review-title" tabindex="-1">問い合わせ内容</h2>
+    <dl>
+      <div><dt>見本紙</dt><dd id="review-paper"></dd></div>
+      <div><dt>刷り色</dt><dd id="review-ink"></dd></div>
+    </dl>
+    <p id="review-note">ここで確認は完了です。内容は送信されません。</p>
+    <form method="dialog"><button id="edit" type="submit" value="edit">条件を編集 <span aria-hidden="true">↵</span></button></form>
+  </dialog>
+</body>
+</html>
