@@ -7,6 +7,9 @@
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 480 / 306;
+  object-fit: contain;
+  object-position: center;
   box-sizing: border-box;
   border: 1px solid currentColor;
   border-radius: .25rem;
