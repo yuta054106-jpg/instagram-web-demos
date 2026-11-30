@@ -67,8 +67,6 @@ address { font-style: normal; margin-top: 9px; }
 footer { padding: 15px 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
 dialog { width: min(24rem, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 16px; background: var(--bg); color: var(--text); border: 1px solid var(--line); }
 dialog::backdrop { background: #000b; }
-.map { min-height: 145px; margin-top: 12px; display: grid; justify-items: center; align-content: center; gap: 6px; background: var(--blue); color: white; font-weight: 800; }
-.map i { height: 38px; width: 40px; border: 3px solid var(--orange); border-left: 0; border-bottom: 0; }
 ol { padding-inline-start: 24px; }
 @media (prefers-contrast: more) {
   :root { --muted: #fff; --line: #e0e2eb; }

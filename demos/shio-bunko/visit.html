@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./access-guide.css">
   <script src="./access-guide.js" defer></script>
+  <link rel="stylesheet" href="../shared/access-map.css">
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
@@ -28,6 +29,10 @@
         <div><dt>徒歩</dt><dd data-access-walk>約6分</dd></div>
       </dl>
       <p id="access-note">地図と経路は模擬表示です。経路は架空の帆待駅から始まり、端末の位置情報は使いません。</p>
+      <figure class="access-map" data-access-map>
+        <img src="./access-map.svg" width="480" height="306" decoding="async" alt="架空の潮見通り周辺。道路と建物、帆待駅 海側口から帆待小橋を経由して潮文庫のピンに至る点線の徒歩経路。">
+        <figcaption><strong>模擬地図 · 縮尺なし</strong><span>ピン：施設 ／ 点線：徒歩経路</span></figcaption>
+      </figure>
       <div class="visit-actions">
         <button class="action" type="button" data-access-mode="map" aria-haspopup="dialog" aria-controls="access-dialog" aria-describedby="access-note" hidden>地図を表示</button>
         <button class="text-link" type="button" data-access-mode="route" aria-haspopup="dialog" aria-controls="access-dialog" aria-describedby="access-note" hidden>現在地からの経路案内</button>

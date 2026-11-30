@@ -107,6 +107,7 @@ next.addEventListener('click', () => {
 });
 
 const guide = get('guide');
+get('map').append(document.querySelector('[data-access-map]').cloneNode(true));
 const guideButtons = new Map(Array.from(document.querySelectorAll('[data-guide]'),
   (button) => [button.dataset.guide, button]));
 let guideTrigger;

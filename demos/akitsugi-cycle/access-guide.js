@@ -24,6 +24,7 @@
   const title = dialog.querySelector('h2');
   const note = dialog.querySelector('p');
   const content = dialog.querySelector('.access-dialog-content');
+  const mapPreview = guide.querySelector('[data-access-map]');
   const station = guide.querySelector('[data-access-station]').textContent.trim();
   const exit = guide.querySelector('[data-access-exit]').textContent.trim();
   const departure = station + ' ' + exit;
@@ -39,6 +40,11 @@
     note.textContent = map
       ? '架空施設の模式図です。実際の地図や縮尺とは異なります。'
       : '現在地の代わりに、架空の駅を出発地点として表示します。位置情報は使いません。';
+    if (map && mapPreview) {
+      content.replaceChildren(mapPreview.cloneNode(true));
+      if (!dialog.open) dialog.showModal();
+      return;
+    }
     const list = document.createElement(map ? 'ul' : 'ol');
     list.className = map ? 'access-diagram' : 'access-directions';
     const items = map

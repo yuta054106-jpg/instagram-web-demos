@@ -1,0 +1,25 @@
+.access-map {
+  margin: 1rem 0;
+  color: inherit;
+}
+
+.access-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  border: 1px solid currentColor;
+  border-radius: .25rem;
+}
+
+.access-map figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .125rem .75rem;
+  align-items: baseline;
+  margin-top: .4rem;
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+
+dialog .access-map { margin-bottom: 0; }
