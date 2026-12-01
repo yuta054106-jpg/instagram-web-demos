@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9ee29">
+<meta name="description" content="BREAK THE GRID。架空のクリエイティブスタジオによる、触れるスマートフォン向けポートフォリオ。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>BREAK THE GRID — 触れるポートフォリオ</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="projects.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <header class="masthead">
+    <a href="#top" data-route="top" class="brand" aria-label="BREAK THE GRID トップ">BTG<span>↗</span></a>
+    <button type="button" id="open-nav" aria-haspopup="dialog" aria-controls="nav-dialog">INDEX <span aria-hidden="true">↘</span></button>
+  </header>
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="hero-label">独立系デザインスタジオ<span>東京・架空</span></p>
+      <figure class="hero-art"><img src="assets/raw.webp" alt="" width="700" height="875" fetchpriority="high" data-transition-source></figure>
+      <div class="hero-type" id="type-pad" aria-describedby="type-note">
+        <h1 id="hero-title" aria-label="BREAK THE GRID"><span class="type-break" aria-hidden="true">BREAK</span><span class="type-the" aria-hidden="true">THE</span><span class="type-grid" aria-hidden="true">GRID<span class="grid-period">.</span></span></h1>
+        <canvas id="ink" aria-hidden="true"></canvas>
+      </div>
+      <div class="hero-controls"><p id="type-note">文字をなぞると歪み、インクが残ります。</p><button data-clear-ink type="button">インクを消す</button></div>
+      <a class="hero-link" href="#works" data-route="works">作品を探索する <span aria-hidden="true">↓</span></a>
+    </section>
+    <section id="works" aria-labelledby="works-title">
+      <div class="works-heading"><h2 id="works-title" tabindex="-1">WORK<br><em>FIELD.</em></h2><p>8つの架空制作から、<br>発想と組み立てを辿る。</p></div>
+      <div class="work-controls">
+        <label>カテゴリー<select id="category"><option value="">すべての作品</option></select></label>
+        <div class="view-choices" aria-label="作品の表示方法"><button type="button" data-mode="field" aria-pressed="true">キャンバス</button><button type="button" data-mode="list" aria-pressed="false">一覧</button></div>
+      </div>
+      <p id="work-count" role="status"></p>
+      <div id="field-view">
+        <p class="field-help" id="field-help">枠の中をドラッグして作品へ。枠の外でページをスクロールできます。</p>
+        <div id="field" tabindex="0" aria-label="無限キャンバス" aria-describedby="field-help">
+          <div id="world"></div><span id="field-cross" aria-hidden="true"></span>
+        </div>
+        <div class="field-tools">
+          <div aria-label="キャンバス移動">
+            <button type="button" data-pan="left" aria-label="左へ移動">←</button><button type="button" data-pan="up" aria-label="上へ移動">↑</button><button type="button" data-pan="down" aria-label="下へ移動">↓</button><button type="button" data-pan="right" aria-label="右へ移動">→</button>
+          </div><button type="button" data-recenter>原点へ</button>
+        </div>
+      </div>
+      <div id="list-view" hidden></div>
+    </section>
+    <section id="studio" aria-labelledby="studio-title">
+      <div class="studio-banner"><p>架空のクリエイティブスタジオ</p><h2 id="studio-title" tabindex="-1">決まりを、<br>組み替える。</h2></div>
+      <div class="studio-body">
+        <h3>クリエイター</h3>
+        <p>秋庭レイ。印刷物の編集とフロントエンド実装を行き来する架空のクリエイターです。紙の傷やずれを残しつつ、読む順序と押しやすさを設計します。</p>
+        <h3>提供サービスと料金目安</h3>
+        <dl class="fees"><div><dt>ブランドとグラフィック</dt><dd>¥180,000〜</dd></div><div><dt>Webの設計・実装</dt><dd>¥320,000〜</dd></div><div><dt>アートディレクション</dt><dd>¥240,000〜</dd></div></dl>
+        <p class="small">架空の参考価格です。規模や納品形式により変動する想定です。</p>
+        <h3>制作依頼の流れ</h3>
+        <ol class="process"><li>目的と見せたい相手を共有する</li><li>方向性を比較し、範囲と費用を決める</li><li>試作で触り心地を確かめ、実装する</li><li>確認を経てソース・素材を納品する</li></ol>
+        <a class="cta" href="#contact" data-route="contact">制作について相談する <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <main id="screen" hidden></main>
+  <footer class="footer"><a href="#top" data-route="top" class="brand">BTG<span>↗</span></a><p>架空の制作実績・料金<br>作品のビジュアルはAI生成</p></footer>
+</div>
+<dialog id="nav-dialog" aria-labelledby="nav-title">
+  <div class="nav-body"><div class="nav-top"><h2 id="nav-title">INDEX.</h2><button data-nav-close type="button">閉じる ×</button></div>
+    <nav aria-label="全面ナビゲーション">
+      <a href="#top" data-route="top"><span>01</span> TOP <small>表紙</small></a>
+      <a href="#works" data-route="works"><span>02</span> WORK <small>作品</small></a>
+      <a href="#studio" data-route="studio"><span>03</span> STUDIO <small>紹介</small></a>
+      <a href="#contact" data-route="contact"><span>04</span> CONTACT <small>問い合わせ</small></a>
+    </nav>
+  </div>
+</dialog>
+<div id="shards" aria-hidden="true"></div>
+<noscript>作品の切り替えと模擬問い合わせにはJavaScriptが必要です。</noscript>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#161715">
+  <meta name="description" content="架空の香水ブランド PLIS DE LUMIÈRE。8つの香りを光とノートから探すスマートフォン向けデモ。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>PLIS DE LUMIÈRE | 光のひだ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog.js" defer></script>
+  <script src="shop.js" defer></script>
+</head>
+<body>
+  <div class="site">
+    <header class="masthead">
+      <a class="mark" href="#top" aria-label="PLIS DE LUMIÈRE トップ">PLIS<span>.</span></a>
+      <nav aria-label="主なページ"><a href="#collection">香りを探す</a><button type="button" data-bag>バッグ <span class="bag-count">0</span></button></nav>
+    </header>
+    <main id="top">
+      <section class="hero scent-light" data-family="amber" aria-labelledby="hero-title">
+        <img class="hero-image" src="assets/ambre.webp" alt="" width="720" height="960" fetchpriority="high">
+        <div class="dust" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="edition">EAUX DE PARFUM · 01—08</p>
+          <h1 id="hero-title">Plis de<br><em>Lumière.</em></h1>
+          <p class="hero-sub">ひと吹きで、光の角度が変わる。</p>
+          <button type="button" class="hero-open" data-product="ambre">香りを見る <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+      <div class="light-picker">
+        <p class="light-title">光で香りを選ぶ</p>
+        <div class="light-buttons" aria-label="光の切り替え">
+          <button type="button" data-light="ambre" aria-pressed="true"><i></i>琥珀</button>
+          <button type="button" data-light="verre" aria-pressed="false"><i></i>水光</button>
+          <button type="button" data-light="minuit" aria-pressed="false"><i></i>月影</button>
+        </div>
+        <p id="hero-caption" aria-live="polite"><span>01</span> Ambre Ardoise <small>琥珀樹脂・杉</small></p>
+      </div>
+      <section id="collection" class="collection section" aria-labelledby="collection-title">
+        <p class="edition">LA COLLECTION</p>
+        <h2 id="collection-title">香りの標本</h2>
+        <p class="section-intro">景色で選ぶ。素材で比べる。八つのオードパルファム。</p>
+        <form class="search" role="search">
+          <label>香りや素材を検索<input type="search" name="query" placeholder="例：杉、アイリス" maxlength="80"></label>
+          <label>香調<select name="family"><option value="">すべての香調</option><option value="amber">アンバー</option><option value="clear">シトラス・アクア</option><option value="floral">フローラル</option><option value="wood">ウッディ</option></select></label>
+          <button type="reset">条件を解除</button>
+        </form>
+        <p id="result-count" aria-live="polite"></p>
+        <div id="products"></div>
+      </section>
+      <section class="story section" id="maison">
+        <p class="edition">LE STUDIO</p>
+        <h2>光のひだを<br>採集する。</h2>
+        <p>雨上がりのガラス、日没前の鉱石、カーテンを透かす月。PLIS DE LUMIÈREは、同じ部屋でも時間で変わる光を香りに置き換える架空の香房です。</p>
+        <p>八つの香りは、明るい第一印象、肌の上でほどける中心、余韻の三つの場面から設計しています。商品詳細ではその順番を読みながら、香りごとの光を切り替えられます。</p>
+      </section>
+      <section class="service section" id="service">
+        <p class="edition">INFORMATIONS</p>
+        <h2>配送とよくある質問</h2>
+        <details open><summary>配送・包装</summary><p>デモ上の配送は国内一律660円、商品小計22,000円以上で無料です。通常は2〜4営業日で発送し、香水は緩衝材と紙箱で包む想定です。</p></details>
+        <details><summary>容量の選び方</summary><p>30 mLは初めて使う香りに、50 mLは日常使いに、75 mLは気に入った香りを継続して使う場合の目安です。選べる容量は商品ごとに異なります。</p></details>
+        <details><summary>香りの順番と保存方法</summary><p>トップ・ミドル・ラストは、つけた直後から余韻までの香りの組み立てです。現れ方には個人差があります。直射日光を避け、使用後はキャップを閉じてください。</p></details>
+        <details><summary>返品と注文について</summary><p>デモ上の返品条件は到着後14日以内の未開封品です。バッグの内容はこのブラウザーに保存されます。架空のショップのため、注文受付や決済はありません。</p></details>
+      </section>
+    </main>
+    <footer class="footer"><a class="mark" href="#top">PLIS<span>.</span></a><p>架空のブランド・商品・価格<br>掲載写真はAI生成</p><a href="#collection">香りの標本へ ↑</a></footer>
+  </div>
+  <dialog id="overlay" aria-labelledby="overlay-title"><div id="overlay-content"></div></dialog>
+  <noscript>香りの切り替えやバッグの操作にはJavaScriptが必要です。</noscript>
+</body>
+</html>

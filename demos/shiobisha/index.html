@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e201e">
+<meta name="description" content="汐火舎。炭火と季節の魚介を味わう、架空の炭火割烹のスマートフォン向けデモ。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>汐火舎 | 炭火と季節の魚介</title>
+<link rel="stylesheet" href="style.css">
+<script src="menu.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <header class="header">
+    <a class="wordmark" href="#top"><span class="seal" aria-hidden="true">汐</span><span>汐火舎<small>SHIOBISHA</small></span></a>
+    <nav aria-label="メイン"><a href="#menu">献立</a><a href="#visit">店舗</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-photo" src="assets/hearth.webp" alt="炭火の上で鯛を返す料理人の手" width="768" height="1024" fetchpriority="high">
+      <div class="live-ember" aria-hidden="true"></div>
+      <div class="hero-content"><p class="kicker">炭火割烹　夜の献立</p><h1 id="hero-title">火の余韻、<br><em>潮の輪郭。</em></h1><p>季節の魚介を、炭の火で。</p><a class="hero-link" href="#courses">コースを見る <span aria-hidden="true">↓</span></a></div>
+    </section>
+    <section class="intro section" aria-labelledby="intro-title">
+      <p class="kicker">炭火と汐</p><h2 id="intro-title">火は静かに、<br>素材は鮮やかに。</h2>
+      <p>汐火舎は、漁の季節と野菜の旬で献立が変わる、十二席の炭火割烹です。魚介は皮目から、野菜は灰に埋めて。炭のそばで香りを足す皿と、出汁だけで輪郭を残す皿を、一晩のコースに織り込みます。</p>
+      <figure class="feature"><img src="assets/fish.webp" width="768" height="1024" loading="lazy" alt="炭で皮目を焼いた鯛と青いハーブ"><figcaption>真鯛の炭焼き　柚子と貝の出汁</figcaption></figure>
+    </section>
+    <section class="section courses" id="courses" aria-labelledby="course-title">
+      <p class="kicker">夜のコース</p><h2 id="course-title">席につく日の<br>楽しみを選ぶ。</h2><p>水曜から日曜の夜。税込・お一人さまのデモ料金です。献立は仕入れに合わせて変わる想定です。</p>
+      <div id="course-list"></div>
+    </section>
+    <section class="section menu" id="menu" aria-labelledby="menu-title">
+      <p class="kicker">季節の献立</p><h2 id="menu-title">今日の皿。</h2>
+      <p>コースに登場する皿の一例です。品名を選ぶと、仕立てと食材を読めます。</p>
+      <div id="menu-filters" class="menu-filters" aria-label="料理カテゴリー"></div>
+      <p id="menu-status" role="status"></p>
+      <div id="menu-list"></div>
+    </section>
+    <section class="section wine" aria-labelledby="drink-title">
+      <div><p class="kicker">グラスの献立</p><h2 id="drink-title">火と飲む。</h2><p>魚の脂を洗う酸、焼き目をほどく香り。皿の温度に合わせてグラスを選びます。</p></div>
+      <img src="assets/drink.webp" alt="洋梨とジュニパーのノンアルコールドリンク" width="768" height="1024" loading="lazy">
+      <dl><div><dt>海風の白　グラス</dt><dd>¥1,800</dd></div><div><dt>火影の赤　グラス</dt><dd>¥2,200</dd></div><div><dt>澄波　純米吟醸　90 mL</dt><dd>¥1,600</dd></div><div><dt>洋梨とジュニパー　ノンアルコール</dt><dd>¥1,300</dd></div><div><dt>冷燻ほうじ茶　ノンアルコール</dt><dd>¥1,100</dd></div><div><dt>ワインと酒のペアリング　5杯</dt><dd>¥9,900</dd></div></dl>
+    </section>
+    <section class="section chef" aria-labelledby="chef-title">
+      <img src="assets/chef.webp" alt="炭台の前で仕込みをする架空の料理長" width="768" height="1024" loading="lazy">
+      <div><p class="kicker">料理長</p><h2 id="chef-title">潮見 朔</h2><p>港町の小さな料理店を原点とする、架空の料理人。朝に届く魚は昆布、塩、炭の三つを軸に仕立て、野菜には発酵した調味料を少しだけ。食材の個性が残る火の入れ方を探っています。</p></div>
+    </section>
+    <section class="section room" aria-labelledby="room-title">
+      <p class="kicker">店内とお席</p><h2 id="room-title">炎の見える席。</h2>
+      <figure><img src="assets/room.webp" alt="炭台を望む木のカウンターと照明のある店内" width="768" height="1024" loading="lazy"><figcaption>カウンターは炭台に面した八席。</figcaption></figure>
+      <dl><div><dt>カウンター 8席</dt><dd>火入れを目の前に。1〜2名で使いやすいお席です。</dd></div><div><dt>テーブル 4席</dt><dd>店奥に1卓。3〜4名の会食を想定しています。5〜6名はデモ上の貸切枠です。</dd></div></dl>
+    </section>
+    <section class="section visit" id="visit" aria-labelledby="visit-title">
+      <p class="kicker">ご来店案内</p><h2 id="visit-title">汐火舎への道。</h2>
+      <dl class="hours"><div><dt>所在地</dt><dd>架空・汐灯市潮見町 2-7-4</dd></div><div><dt>最寄り</dt><dd>汐灯駅 東口から徒歩6分（架空）</dd></div><div><dt>営業時間</dt><dd>水〜日 17:30–22:30<br>最終入店 19:45</dd></div><div><dt>定休日</dt><dd>月曜・火曜</dd></div></dl>
+      <figure class="map"><img src="assets/access-map.svg" width="600" height="380" alt="模擬地図。汐灯駅東口から汐見通りを進み、灯台路地を北に曲がると汐火舎。"><figcaption>模擬地図。地名・施設はすべて架空です。</figcaption></figure>
+      <div class="map-controls"><button type="button" data-map="map">地図を開く</button><button type="button" data-map="route">徒歩ルートを見る</button></div>
+    </section>
+    <section class="section faq" aria-labelledby="faq-title">
+      <p class="kicker">よくあるご質問</p><h2 id="faq-title">席を取る前に。</h2>
+      <details><summary>食物アレルギーの相談</summary><p>実店舗を想定した運用では、魚介・出汁・共用の炭台を使うため、事前に伝えていただきます。このデモには個人情報の入力欄はありません。</p></details>
+      <details><summary>服装・お子さま</summary><p>スマートカジュアルを目安とし、同じコースを召し上がれる12歳以上を想定しています。</p></details>
+      <details><summary>所要時間と席の希望</summary><p>お食事はコースにより約1時間45分〜2時間30分です。席は人数に合わせた案内を想定しています。</p></details>
+      <details><summary>予約変更・キャンセル</summary><p>実際の受付はありません。確認画面の「条件を変更」で日時や人数を変更でき、完了後も新しく試せます。</p></details>
+    </section>
+  </main>
+  <footer class="footer"><p>汐火舎 <small>SHIOBISHA</small></p><p>架空の店舗・料理・予約情報<br>写真はAI生成</p><a href="#top">ページの先頭へ ↑</a></footer>
+  <div class="reserve-dock"><button type="button" data-book="">席を予約する <span>模擬予約 <b aria-hidden="true">↗</b></span></button></div>
+</div>
+<dialog id="panel" aria-labelledby="panel-title"><div id="panel-content"></div></dialog>
+<noscript>メニューの切替と模擬予約にはJavaScriptが必要です。</noscript>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eceee8">
+<meta name="description" content="層庭。12の架空の住まいを建築・価格・面積から探し、比較と模擬内見を操作できるデモ。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>層庭｜建築から、住まいを選ぶ。</title>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+<script src="properties.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="site">
+<header class="topbar">
+  <a class="wordmark" href="#top">層庭<span>SŌTEI</span></a>
+  <nav aria-label="物件ナビゲーション">
+    <button type="button" id="saved-toggle" aria-pressed="false">保存 <span id="saved-count">0</span></button>
+    <button type="button" data-compare-open>比較 <span class="compare-count">0</span></button>
+  </nav>
+</header>
+<main id="top">
+  <section class="cover" aria-labelledby="cover-title">
+    <div class="cover-copy"><p class="eyebrow">住まいの建築目録</p><h1 id="cover-title">建築から、<br>住まいを選ぶ。</h1></div>
+    <figure class="cover-plate">
+      <img src="assets/01-out.webp" width="720" height="880" alt="運河に面する石造の集合住宅の外観" fetchpriority="high">
+      <span class="cover-line" aria-hidden="true"></span><figcaption><span>01</span> 水際の余白</figcaption>
+    </figure>
+    <a class="cover-link" href="#catalog">12件の物件を探す <span aria-hidden="true">↓</span></a>
+  </section>
+  <section id="catalog" class="section catalog" aria-labelledby="list-title">
+    <p class="eyebrow">PROPERTY INDEX</p><h2 id="list-title" tabindex="-1">物件を探す</h2>
+    <form class="filters" role="search">
+      <label class="query">物件名・設備・地域で検索<input type="search" name="query" placeholder="例：テラス、汀浜" maxlength="80"></label>
+      <label>価格帯<select name="price"><option value="">すべて</option><option value="under">2億円未満</option><option value="middle">2億円〜4億円未満</option><option value="high">4億円以上</option></select></label>
+      <label>エリア<select name="area"><option value="">すべて</option></select></label>
+      <label>間取り<select name="layout"><option value="">すべて</option><option>1LDK</option><option>2LDK</option><option>3LDK</option><option>4LDK</option></select></label>
+      <label>建物種別<select name="type"><option value="">すべて</option><option value="apartment">マンション</option><option value="house">戸建て</option><option value="penthouse">ペントハウス</option></select></label>
+      <label>並べ替え<select name="sort"><option value="">掲載順</option><option value="price-asc">価格の低い順</option><option value="price-desc">価格の高い順</option><option value="area-asc">面積の小さい順</option><option value="area-desc">面積の大きい順</option></select></label>
+      <button type="reset">条件を解除</button>
+    </form>
+    <p class="list-status" role="status"></p>
+    <div id="list"></div>
+  </section>
+  <section class="section about" aria-labelledby="about-title"><p class="eyebrow">層庭について</p><h2 id="about-title">窓の先まで、<br>住まいとして見る。</h2><p>層庭は、光の入り方、動線、街との距離から住まいを見つける架空の不動産ブランドです。水際、丘と緑、都心の三つの地域を、数字と写真の両方で比べられるようにしました。</p></section>
+  <section class="section steps" aria-labelledby="steps-title"><p class="eyebrow">購入までの流れ</p><h2 id="steps-title">見つけて、比べて、訪ねる。</h2><ol><li><strong>条件を整理する</strong>価格・場所・部屋数から候補を探します。</li><li><strong>写真と図面を比べる</strong>保存した候補から2件を選び、価格と面積、設備を比較します。</li><li><strong>内見で確かめる</strong>日時を選び、採光、動線、音や周辺の歩きやすさを確認する想定です。</li><li><strong>条件を確認する</strong>実際の取引では、費用や契約条件を確認し、専門家と手続きを進めます。</li></ol></section>
+  <section class="section faq" aria-labelledby="faq-title"><p class="eyebrow">FAQ</p><h2 id="faq-title">よくある質問</h2>
+    <details><summary>実在の物件ですか</summary><p>掲載価格、図面、所在地を含め、すべて架空です。写真はAIで生成し、地図も模擬表示です。</p></details>
+    <details><summary>内見の申込みは送信されますか</summary><p>日付と時間の確認まで試せます。送信や連絡先の入力はありません。</p></details>
+    <details><summary>保存した物件はどこに残りますか</summary><p>このブラウザーに保存します。別端末への同期はなく、閲覧データを消去すると保存も消えます。</p></details>
+  </section>
+</main>
+<footer class="footer"><p>層庭 <span>SŌTEI</span></p><p>個人学習用の架空物件デモ</p><a href="#top">先頭へ ↑</a></footer>
+<div id="compare-dock" hidden><button type="button" data-compare-open><span>比較を開く</span><span class="dock-count"></span></button></div>
+<p id="toast" role="status" aria-live="polite"></p>
+</div>
+<dialog id="panel" aria-labelledby="panel-title"><div id="panel-content"></div><p id="panel-message" role="status"></p></dialog>
+<noscript>物件検索・比較にはJavaScriptが必要です。</noscript>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="img" aria-labelledby="title desc">
+<title id="title">汐火舎 模擬地図</title><desc id="desc">汐灯駅東口から汐見通りを東へ進み、灯台路地を北へ。右手に汐火舎。</desc>
+<rect width="600" height="380" fill="#dcd8c8"/>
+<path d="M448 0H600V380H493Q458 310 481 251T469 121Z" fill="#abc4bd"/>
+<path d="M0 96H465M0 265H479M220 0V380M375 0V380" fill="none" stroke="#b9b29e" stroke-width="39"/>
+<path d="M0 96H465M0 265H479M220 0V380M375 0V380" fill="none" stroke="#f8f1da" stroke-width="30"/>
+<path d="M38 290V100M75 290V100" stroke="#8a8e84" stroke-width="5" stroke-dasharray="6 5"/>
+<g fill="#b6b29d" stroke="#a69d88" stroke-width="2">
+<path d="M95 126h89v35H95zM95 181h47v58H95zM153 181h34v58h-34zM247 121h45v64h-45zM302 122h48v32h-48zM256 196h80v42h-80zM404 127h45v41h-45zM414 188h47v51h-47zM99 293h70v55H99zM251 296h89v52h-89zM390 291h56v57h-56z"/>
+</g>
+<rect x="22" y="218" width="74" height="46" rx="3" fill="#454d46"/>
+<path d="M96 266H375V167" stroke="#913c2c" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 15" fill="none"/>
+<g font-family="sans-serif" fill="#363a32" font-size="17" font-weight="700">
+<text x="36" y="245" fill="#fff5e0">汐灯駅</text><text x="103" y="250">東口</text><text x="238" y="291">汐見通り</text><text x="400" y="211">灯台路地</text><text x="509" y="321">汐灯運河</text>
+</g>
+<path d="M376 115c-14 0-24 10-24 23 0 14 24 34 24 34s24-20 24-34c0-13-10-23-24-23z" fill="#913c2c"/>
+<circle cx="376" cy="137" r="7" fill="#fff1d4"/>
+<text x="405" y="147" font-family="serif" font-size="26" font-weight="700" fill="#56291d">汐火舎</text>
+<rect x="18" y="20" width="116" height="38" fill="#f8f1da"/><text x="32" y="46" font-family="sans-serif" font-size="20" font-weight="700" fill="#363a32">模擬地図</text>
+</svg>

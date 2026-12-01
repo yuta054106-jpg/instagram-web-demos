@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eef2eb"><meta name="description" content="澪層。水と光をリアルタイムに描く、架空のスキンケアブランド。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>澪層 MIŌSŌ | 水と光のスキンケア</title><link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="products.js" defer></script><script src="shaders.js" defer></script><script src="water.js" defer></script><script src="shop.js" defer></script>
+</head><body><div class="site">
+<header class="top"><a class="brand" href="#top">澪層<span>MIŌSŌ</span></a><nav aria-label="サイト内"><a href="#lineup">商品</a><a href="#quiz">診断</a><button id="bag-toggle" type="button" aria-haspopup="dialog">バッグ <span id="bag-count">0</span></button></nav></header>
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-copy"><p class="eyebrow">水と光のスキンケア</p><h1 id="hero-title">水の気配を、<br>肌のそばに。</h1></div>
+<div id="atelier" class="atelier">
+<div id="scene" class="scene" role="img" aria-label="触れて操作できる水面と商品ボトル" aria-describedby="scene-help">
+<canvas id="water-gl" aria-hidden="true"></canvas><canvas id="water-2d" aria-hidden="true" hidden></canvas>
+<span class="scene-index" aria-hidden="true">MIŌSŌ / WATER STUDY</span><span class="scene-mark" aria-hidden="true">✧</span>
+</div>
+<div class="scene-caption"><button type="button" data-step="-1" aria-label="前の商品">←</button><div id="featured" aria-live="polite"></div><button type="button" data-step="1" aria-label="次の商品">→</button></div>
+<div class="scene-controls"><div class="modes" aria-label="タッチ操作"><button type="button" data-mode="water" aria-pressed="true">水面をなぞる</button><button type="button" data-mode="bottle" aria-pressed="false">ボトルを回す</button></div><button class="drop" id="drop" type="button">水滴を落とす</button></div>
+<div class="rotate" id="rotation" aria-label="ボトルの角度"><button type="button" data-rotate="-45" aria-label="左に45度回す">↶</button><p id="angle" aria-live="off">正面 · 0°</p><button type="button" data-rotate="45" aria-label="右に45度回す">↷</button></div>
+<p id="scene-help" class="scene-help">横になぞって水を動かします。縦に指を動かすとページをスクロールできます。</p>
+<details class="render-options"><summary>描画設定</summary><label for="quality">画質</label><select id="quality"><option value="standard">通常</option><option value="light">軽量</option></select><p id="render-status" role="status"></p><button type="button" id="sample">描画速度を測る</button><p id="sample-result" aria-live="polite"></p></details>
+</div>
+</section>
+<section class="section about" aria-labelledby="brand-title"><p class="eyebrow">澪層の考え方</p><h2 id="brand-title">軽さを、重ねる。</h2><p>波が残す層をヒントに、さらりと整えるもの、薄く重ねるもの、夜の終わりに包み込むものを揃えました。香りや手触りを想像しながら、いつもの順番にひとつずつ取り入れるための架空のスキンケアです。</p></section>
+<section class="section lineup" id="lineup" aria-labelledby="lineup-title"><p class="eyebrow">COLLECTION / 01—08</p><h2 id="lineup-title">八つの手触り。</h2><div id="product-list"></div></section>
+<section class="section ingredients" aria-labelledby="ingredients-title"><p class="eyebrow">成分の役割</p><h2 id="ingredients-title">処方の設計ノート。</h2>
+<dl><div><dt>グリセリン・ヒアルロン酸Na</dt><dd>水になじむ保湿成分として、化粧水や美容液の設計を想定しています。</dd></div><div><dt>スクワラン</dt><dd>伸ばしやすいオイル成分として、乳液・クリームの感触を整える設計例です。</dd></div><div><dt>カオリン・海藻由来の多糖類</dt><dd>クレンザーやジェルの厚みとすすぎ心地を考えた素材の例です。</dd></div></dl>
+<p class="fine">掲載処方は架空のコンセプトで、製品の効能を示すものではありません。</p></section>
+<section class="section ritual" aria-labelledby="ritual-title"><p class="eyebrow">使い方</p><h2 id="ritual-title">洗う。整える。包む。</h2><ol><li><strong>洗う</strong>クレンザーを手で広げ、ぬるま湯ですすぐ想定です。</li><li><strong>整える</strong>化粧水や美容液を少量ずつ、手のひらでなじませます。</li><li><strong>包む</strong>好みの重さの乳液、クリーム、バームを仕上げに選びます。</li></ol></section>
+<section class="section quiz" id="quiz" aria-labelledby="quiz-title"><p class="eyebrow">肌コンディション診断（デモ）</p><h2 id="quiz-title">今日の一本を選ぶ。</h2><p>手触りの好みに合わせた商品案内です。医学的な診断は行いません。</p>
+<form id="quiz-form"><label>いまの気分<select name="feel" required><option value="">選んでください</option><option value="dry">しっとり包みたい</option><option value="fresh">すっきり整えたい</option></select></label><label>好きな仕上がり<select name="finish" required><option value="">選んでください</option><option value="light">軽やか</option><option value="rich">コクがある</option></select></label><button class="primary" type="submit">おすすめを見る</button></form><div id="quiz-result" aria-live="polite"></div></section>
+</main><footer class="footer"><a href="#top" class="brand">澪層<span>MIŌSŌ</span></a><p>架空のブランド・商品・価格<br>購入はデモ操作です</p></footer>
+</div><dialog id="panel" aria-labelledby="panel-title"><div id="panel-content"></div></dialog><noscript>3D表示と模擬購入にはJavaScriptが必要です。</noscript></body></html>
